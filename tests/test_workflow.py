@@ -261,6 +261,64 @@ class Catalog(unittest.TestCase):
         cli(f,"--scene","片头揭示","--limit","0",ok=False)
 
 
+    def test_locked_interview(self):
+        tool = C / "scripts/select_rules.py"
+        args = ["--scene", "口播访谈", "--voice", "--no-tonal", "--json"]
+        regular = json.loads(cli(tool, *args).stdout)
+        self.assertIn("R25", [r["key"] for r in regular["cards"]])
+        self.assertNotIn("现有配乐不动", "".join(regular["constraints"]))
+        for mode in ([], ["--brief"]):
+            locked = json.loads(cli(tool, *args, "--lock-music", *mode).stdout)
+            self.assertEqual([r["key"] for r in locked["cards"]], ["R24", "R26"])
+            self.assertIn("配乐锁定", "".join(locked["constraints"]))
+            self.assertIn("没有独立层", locked["cards"][0]["do"])
+            self.assertNotIn("撤掉音乐", str(locked["cards"]))
+        self.assertIn("原话", cli(tool, "--ids", "R12", "--voice", "--brief").stdout)
+        self.assertNotIn("拉开人声", cli(tool, "--ids", "R12", "--voice", "--brief").stdout)
+
+    def test_constraints_on_explicit_ids(self):
+        tool = C / "scripts/select_rules.py"
+        for code, flag in (("R10","--surprise"), ("R58","--surprise"),
+                           ("R12","--no-tonal"), ("R37","--lock-music")):
+            result = cli(tool, "--ids", "R14", code, flag, ok=False)
+            self.assertIn(code, result.stderr)
+            self.assertEqual(result.stdout, "")
+        result = cli(tool, "--scene", "音乐收尾", "--lock-music", ok=False)
+        self.assertIn("--lock-music", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_bridge_honors_score_and_pitch(self):
+        tool = C / "scripts/select_rules.py"
+        for flags in (["--no-tonal"], ["--lock-music"],
+                      ["--voice", "--no-tonal", "--lock-music", "--surprise"]):
+            out = cli(tool, "--scene", "音乐换段", "--brief", "--json", *flags)
+            row = next(c for c in json.loads(out.stdout)["cards"] if c["key"] == "R35")
+            self.assertIn("起止不动", row["do"])
+            self.assertIn("无明确音高", row["do"])
+            self.assertIn("没有空档", row["avoid"])
+            self.assertNotIn("再引下一段", row["do"])
+        self.assertIn("再引下一段", cli(tool, "--ids", "R35", "--brief").stdout)
+
+    def test_scene_constraint_matrix(self):
+        from itertools import product
+        rules, _, scenes, _, _ = select_rules.catalog()
+        edits = set("P1 R4 R6 R9 R10 R12 R23 R25 R27 R31 R32 R33 R34 R36 R37 R40 R47 R55".split())
+        for scene, flags in product(scenes, product((False, True), repeat=4)):
+            voice, surprise, tonal, locked = flags
+            ids = select_rules.select(rules, scenes, None, scene, None, *flags)
+            self.assertEqual(len(ids), len(set(ids)))
+            if not locked:
+                self.assertTrue(ids, (scene, flags))
+            if locked:
+                self.assertFalse(edits.intersection(ids), (scene, flags))
+            if surprise:
+                self.assertFalse(select_rules.ANTICIPATION.intersection(ids))
+            if tonal:
+                self.assertFalse(select_rules.TONAL.intersection(ids))
+            if not any(flags):
+                self.assertEqual(ids, scenes[scene])
+
+
 class Timing(Folder):
     def test_source_focus(self):
         doc=read(ROOT/"examples/voice/plan.json")
@@ -353,7 +411,7 @@ class Installer(Folder):
     def test_reject_bad_package_and_unsafe_dest(self):
         p=self.p/"fake"
         p.mkdir()
-        (p/"manifest.json").write_text('{"version":"0.3.0","files":{}}',encoding="utf8")
+        (p/"manifest.json").write_text('{"version":"0.3.1","files":{}}',encoding="utf8")
         with self.assertRaises(ValueError):
             install.package(p)
         for dest in (ROOT, ROOT/"skills", Path("relative")):

@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "files": {
     "cinematic-sound-design/agents/openai.yaml": "05d3c3cc8013f528a9882fbf2c15da32faabc5a6baf1ff612170fe775af2e71a",
     "cinematic-sound-design/cases/contrasts.md": "c161fadcb6efdb36ac9bb782c7d04b342721be905a40b1ca7579871be2260a27",
@@ -15,8 +15,8 @@
     "cinematic-sound-design/scenarios/routes.json": "0ec179eca624b60a4948b18606dff1a7872192123fddcfc46688880f4496426c",
     "cinematic-sound-design/scripts/cue.py": "2b7d8e9c768c387b69bf8cf33ebe031f4b4b4304134fae03040d4993a3d15d73",
     "cinematic-sound-design/scripts/measure.py": "9183d5b93194722f74e755833bdec95f452747e44545b4edc0e05eb3251498ff",
-    "cinematic-sound-design/scripts/select_rules.py": "c644b0097bc129aa5ae09fa7bf9a6a875a1bb6066e1de397606c445946d99ced",
-    "cinematic-sound-design/SKILL.md": "fe10eab304bd6e8cfc3e86deaa6b1aaf3b131fbb5bd4674e5f893c320f4d1a81",
+    "cinematic-sound-design/scripts/select_rules.py": "4645b2f7ab4ce4f7964956f430ac9be6866dfc92c13a493467e4867e02701fbd",
+    "cinematic-sound-design/SKILL.md": "a4c958c783982ca463077197b0d6960d63e3b7ac22a3b10f291670db33955b7b",
     "cinematic-sound-design/taste/confirmed.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "cinematic-sound-design/techniques/rules.json": "bd3f85593e01e3f981d88f4021da64c8275d7f994ff95513a4e67f1414c7457b",
     "cinematic-sound-design/theory/principles.json": "391eed95d505fc664938637100d8eece6d2b91e9c99354263c8d4c8aec7fd70a",

@@ -19,6 +19,16 @@ python -B skills/cinematic-sound-design/scripts/cue.py examples/voice/plan.json 
 
 The scene key means a live-action transition. Other useful keys are 口播访谈 for interviews, 配音对齐 for narration sync, 文字动效 for typography, 混音复查 for mix checks and 片头揭示 for opening reveals. Use `--list` to see all available keys. The default brief contains up to three decisions. Add `--json` for a machine-readable result.
 
+### Keep an approved score intact
+
+```bash
+python -B skills/cinematic-sound-design/scripts/select_rules.py --scene 口播访谈 --voice --lock-music --brief
+```
+
+For this interview, R24 checks an independent ambience or effects bed. R26 uses a gap between phrases. The selector excludes R25, which would remove the score on the return to the speaker. With a single flattened mix, mark the masked phrase and keep the mix intact.
+
+Use `--no-tonal` to exclude pitched cues and harmonic matching. Use `--lock-music` to preserve the score's edits, levels and processing. Combine them if both constraints apply. If no compatible decision remains, the tool reports a conflict. These flags filter recommendations. They do not change an editor's track locks.
+
 ## Check source time against picture time
 
 Times start at zero and end points are exclusive. A latch peaks nine frames into its recording. If you trim the first three frames, the remaining lead is six. Start at timeline frame 114 to place the peak at 120. Supply source_focus_frame together with focus_frame and omit start_frame. The [example plan](../examples/voice/plan.json) uses 30000/1001 fps. Here frame 120 is 4.004 seconds. At 30 fps it would be 4 seconds.
@@ -27,7 +37,7 @@ Use whole frames with fps or seconds without the _frame suffix. File paths are r
 
 ## Compare one change
 
-[![Synthetic test footage, with the surf 18 frames early](assets/listen.en.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/window-ab.en.mp4)
+[![Synthetic test footage, with the surf 18 frames early](assets/listen.en.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
 
 ```bash
 python -B examples/window/make_demo.py --out window-test --render

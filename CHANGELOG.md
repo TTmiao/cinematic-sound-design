@@ -1,5 +1,13 @@
 # 更新记录
 
+## v0.3.1 · 配乐锁定与预告限制
+
+- `--no-tonal` 只排除调性或音高提示。新增 `--lock-music` 保护原配乐时间、混音与处理，可组合使用。只有混合音轨时提示保留原混。
+- 有对白时 R12 保留已经锁定的原话。禁止预告时也排除可能提早暴露变化的滤波与音高上行。原卡与来源保持不变。
+- 增加口播访谈对照、显式卡号冲突和 32 个场景的 16 种条件组合测试。
+
+The score lock is independent of tonal filtering. The patch preserves dialogue timing and removes two anticipatory cues from surprise reveals.
+
 ## v0.3.0 · V03
 
 - 以同一包提供两个独立技能。保留首版 16 条决策，增加 46 条。按 32 种场景和 7 条原则检索，分别标注字幕与画面依据。

@@ -6,7 +6,7 @@
 
 **窗还没开，要不要先听见海？** 如果想把观众带到室外，可以让海声先来。若窗外的地点必须保密，就等画面揭晓。这个项目把这样的取舍写成可追溯的规则，再用两版声音比较结果。
 
-[下载双技能安装包](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/cinematic-sound-design-v0.3.0.zip) · [看 10 秒有声示例](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/window-ab.zh-CN.mp4) · [图文手册](docs/guide.zh-CN.md) · [版本和校验值](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.0)
+[下载双技能安装包](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/cinematic-sound-design-v0.3.1.zip) · [看 10 秒有声示例](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4) · [图文手册](docs/guide.zh-CN.md) · [版本和校验值](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1)
 
 | 想做什么 | 使用哪个技能 | 得到什么 |
 |---|---|---|
@@ -17,7 +17,7 @@
 
 ## 先听一个区别
 
-[![窗外的海。点击打开带声音的 A/B 示例。](docs/assets/listen.zh-CN.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/window-ab.zh-CN.mp4)
+[![窗外的海。点击打开带声音的 A/B 示例。](docs/assets/listen.zh-CN.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4)
 
 前 5 秒是 A，海声与画面同时切入。后 5 秒是 B，海声提前 18 帧，门闩的位置保持不变。先闭眼听一次，再看窗外景色出现的时刻。示例用程序生成的测试声，不含课程原片。浏览器没有声音时请下载 MP4，用系统播放器打开。
 
@@ -28,7 +28,7 @@
 复制以下文字交给有本机文件权限的助手，仓库需要访问权限时请先登录 GitHub。
 
 ```text
-请从 https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.0 获取 v0.3.0 安装包和 SHA256SUMS.txt。
+请从 https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1 获取 v0.3.1 安装包和 SHA256SUMS.txt。
 核对 ZIP 的 SHA-256，解压到独立目录。阅读 docs/install.md 和 manifest.json。
 用本机 Python 3.10+ 执行 python -B scripts/install.py --plan，核对当前宿主和目标路径。
 安装 video-to-skill、cinematic-sound-design 两个技能。若已存在修改或多余文件，先停下列出冲突。
@@ -37,7 +37,7 @@
 请汇报两个实际目录、文件核验结果、可选能力及首次调用方法。
 ```
 
-也可手动解压，在含 `manifest.json` 的目录执行。默认目标为 Codex。已有 V02 或其他本地版本，请先看[备份、升级和回退](docs/install.md)。
+也可手动解压，在含 `manifest.json` 的目录执行。默认目标为 Codex。本机已安装过这两个技能时，请先看[备份、升级和回退](docs/install.md)。
 
 ```powershell
 python -B scripts/install.py --plan
@@ -55,6 +55,8 @@ python -B skills/cinematic-sound-design/scripts/select_rules.py --check
 ### 解说的最后两个字听不清
 
 > 用 $cinematic-sound-design 检查这段展厅讲解。旁白和镜头都锁定。先判断单听人声是否清楚，再决定只压低哪一层。给我一个能验证专名是否听清的 A/B。
+
+若原配乐也已锁定，加一句“配乐的时间、音量和处理都不要改。只有一条混音时只标出问题”。[查看锁定配乐的例子](docs/guide.zh-CN.md#只许改音效原配乐已经锁定)。
 
 ### 连续九张图卡显得太吵
 

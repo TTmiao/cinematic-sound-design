@@ -25,6 +25,22 @@ python -B skills/cinematic-sound-design/scripts/select_rules.py --ids R13 R57 --
 
 第一条从场景和人声条件选卡。第二条去掉会提前泄露的提示。第三条只看具体做法的证据。文字稿来自可见字幕，抖音来自局部画面观察。定位秒与项目工程帧号是两种坐标。
 
+### 只许改音效，原配乐已经锁定
+
+```powershell
+python -B skills/cinematic-sound-design/scripts/select_rules.py --scene 口播访谈 --voice --lock-music --brief
+```
+
+在这段访谈里，先找能单独调节的环境声或效果铺底。若有，听一下它是否挡住专名。若只有一条成片混音，标出听不清的时段，保留原混。这个例子会给出 R24 和 R26，排除“采访回场时撤乐”的 R25。
+
+| 片方的要求 | 选项 | 允许做的事 |
+|---|---|---|
+| 不加调性音效 | `--no-tonal` | 可以讨论原配乐进出，避开额外的音高提示 |
+| 配乐已定版 | `--lock-music` | 音乐的剪点、音量和处理都固定，只讨论能单独调的其他层 |
+| 两条都要 | 同时使用两个选项 | 只试符合两项限制的独立声部。没有合适卡片时停止并说明冲突 |
+
+这些选项只用于筛选建议。它们不会替你锁定剪辑软件里的轨道。若项目还有其他限制，先核对素材和分轨，再决定是否实施。
+
 ## 2　把听觉重心对到画面
 
 如果录音第 9 帧才真正碰到门闩，而起头 3 帧要剪掉，剩余提前量为 6 帧。将这段声音放在第 114 帧，接触声才会落到第 120 帧。以零为首帧，30 fps 和 48 kHz 下落点是第 192,000 个采样位置。
@@ -37,7 +53,7 @@ python -B skills/cinematic-sound-design/scripts/cue.py examples/voice/plan.json 
 
 ## 3　做一个能听明白的 A/B
 
-[![窗外的海，B 的海声提前 0.60 秒](assets/listen.zh-CN.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/window-ab.zh-CN.mp4)
+[![窗外的海，B 的海声提前 0.60 秒](assets/listen.zh-CN.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4)
 
 1. 把两个版本放到同一起点。先听效果或对白独奏，再听全混。不要用主输出音量不同的版本比好坏。
 2. 第一遍只听前一句，能不能复述末字。第二遍看动作，判断声音落在准备、接触还是余响。第三遍在小音量或单声道里听是否仍清楚。
@@ -83,7 +99,7 @@ python -B skills/cinematic-sound-design/scripts/measure.py window-test/A.wav win
 
 - `--brief` 默认最多三条，`--limit 2` 再缩短。详细模式会输出完整场景。若明确指定多条卡又希望全返回，省略简版或同步调整上限。
 - `--ids` 优先于场景，仍执行冲突检查。`--scene` 也用于匹配已确认偏好。`--feeling 屏息` 按期望感受筛选。`--json` 方便其他本地脚本读取。
-- `--voice` 优先保护话语。`--surprise` 抑制提前预告。`--no-tonal` 避免引入强调音高和调性关系的处理。选卡只提供判断，最后仍须逐项检查素材、许可与剪辑约束。
+- `--voice` 优先保护话语。`--surprise` 抑制提前预告。`--no-tonal` 避免引入强调音高和调性关系的处理。`--lock-music` 保持现有配乐不变。选卡只提供判断，最后仍须逐项检查素材、许可与剪辑约束。
 
 ## 排查与复测
 

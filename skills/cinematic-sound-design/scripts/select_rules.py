@@ -8,8 +8,14 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 # Explicit constraints override the generic scene's priority order.
-ANTICIPATION = set("R1 R5 R7 R13 R30 R38 R43 R44 R45 R47".split())
-TONAL = set("R3 R6 R7 R11 R23 R27 R33 R41 R44 R58".split())
+ANTICIPATION = set("R1 R5 R7 R10 R13 R30 R38 R43 R44 R45 R47 R58".split())
+TONAL = set("R3 R6 R7 R11 R12 R23 R27 R33 R41 R44 R58".split())
+# Only reviewed actions on independent effects, field recordings or dialogue.
+# New rules must opt in before being suggested against a locked score.
+LOCK_SAFE = frozenset((
+    "P2 P3 P4 R1 R2 R8 R13 R14 R15 R16 R17 R18 R19 R20 R21 R22 R24 R26 "
+    "R28 R30 R35 R38 R39 R41 R42 R43 R45 R46 R49 R50 R51 R52 R53 R57"
+).split())
 FIELDS = ("title", "when", "do", "relation", "feeling", "principle", "avoid", "check", "range")
 
 
@@ -74,23 +80,46 @@ def catalog():
         if not keys or not set(keys) <= rules.keys() or len(keys) != len(set(keys)):
             raise ValueError(f"Bad route for {scene}")
         routed.update(keys)
-    if routed != set(rules) or not (ANTICIPATION | TONAL) <= rules.keys():
+    if routed != set(rules) or not (ANTICIPATION | TONAL | LOCK_SAFE) <= rules.keys():
         raise ValueError("Check routes and constraints")
     return rules, theory, scenes, prefs, data
 
 
-def select(rules, scenes, ids, scene, feeling, voice=False, surprise=False, no_tonal=False):
+def select(rules, scenes, ids, scene, feeling, voice=False, surprise=False, no_tonal=False, lock_music=False):
     if scene and scene not in scenes:
         raise ValueError("Unknown scene. See --list")
     if ids and not set(ids) <= rules.keys():
         raise ValueError("Unknown ID. See --list")
     keys = list(dict.fromkeys(ids or scenes.get(scene, list(rules))))
+    if lock_music and not ids and not LOCK_SAFE.intersection(keys):
+        return []
     if voice and not ids and scene not in {"配音对齐", "人声修复", "配音录制", "配乐初选"}:
         keys = list(dict.fromkeys(["R24", *[k for k in keys if k in {"R12", "P1", "R40", "R25"}], *keys]))
     blocked = (ANTICIPATION if surprise else set()) | (TONAL if no_tonal else set())
+    if lock_music:
+        blocked.update(rules.keys() - LOCK_SAFE)
     if ids and blocked.intersection(ids):
         raise ValueError("Explicit IDs contradict constraints: " + ", ".join(sorted(blocked.intersection(ids))))
     return [k for k in keys if k not in blocked and (not feeling or feeling in rules[k]["feeling"])]
+
+
+def adapt(card, voice, lock_music, no_tonal):
+    # Specialize only the proposed transfer. Source observations stay intact.
+    if voice and card["key"] == "R12":
+        card["do"] = "保留原话与停顿，让可动的伴奏在关键词前退开，末字后再恢复。"
+    if card["key"] == "R35" and (lock_music or no_tonal):
+        card["do"] = "两段配乐起止不动，保持原处理，只在已有空档试一条独立且无明确音高的当前环境声。"
+        card["avoid"] = "没有空档、没有独立环境层，或剧情需要断开时，跳过桥接，保留原混。"
+        card["check"] = "只开关环境层，比较衔接是否自然，确认没有提前暴露下一场。"
+    if not lock_music:
+        return
+    if card["key"] == "R24":
+        card["do"] = "只压低可编辑的环境或音效铺底，句后恢复。没有独立层就标出遮挡处，保留原混。"
+        card["check"] = "保持配乐和原话完全相同，只旁通这条环境或音效的音量线，复述专名。"
+    elif card["key"] == "R2":
+        card["do"] = "保持原配乐连续，在下一声之前只收掉可编辑的前景效果，试一次局部留白。"
+        card["avoid"] = "效果没有独立轨或收掉后听不清动作时，沿用原混。"
+        card["check"] = "下一声与配乐都不动，只比较有无前景效果时的注意力。"
 
 
 def citations(key, row, data):
@@ -113,6 +142,8 @@ def main():
     p.add_argument("--limit", type=int, help="Maximum cards. --brief defaults to three")
     for flag in ("list", "check", "sources", "brief", "json", "voice", "surprise", "no-tonal"):
         p.add_argument("--" + flag, action="store_true")
+    p.add_argument("--lock-music", action="store_true",
+                   help="Preserve the existing score, including its edits, timing and levels")
     a = p.parse_args()
     rules, theory, scenes, prefs, data = catalog()
     if a.check:
@@ -134,8 +165,10 @@ def main():
         return
     if not (a.scene or a.ids or a.feeling) or (a.limit is not None and a.limit < 1):
         p.error("Specify --scene, --ids, --feeling, --list or --check. Limits must be positive")
-    keys = select(rules, scenes, a.ids, a.scene, a.feeling, a.voice, a.surprise, a.no_tonal)
+    keys = select(rules, scenes, a.ids, a.scene, a.feeling, a.voice, a.surprise, a.no_tonal, a.lock_music)
     if not keys:
+        if a.lock_music:
+            p.error("No matching rule under --lock-music. Keep the score unchanged. See --list")
         p.error("No matching rule. See --list")
     n = a.limit or (3 if a.brief else len(keys))
     matched, keys = len(keys), keys[:n]
@@ -150,6 +183,7 @@ def main():
         r = rules[k]
         fields = ("key", "title", "when", "do", "avoid", "check") if a.brief else ("key", *FIELDS, "basis")
         card = {f: r[f] for f in fields if f in r}
+        adapt(card, a.voice, a.lock_music, a.no_tonal)
         if a.sources:
             card["sources"] = citations(k, r, data)
         cards.append(card)
@@ -159,7 +193,9 @@ def main():
     if a.surprise:
         guards.append("揭示前不预告")
     if a.no_tonal:
-        guards.append("只试非音高层，现有配乐不动")
+        guards.append("避开调性与音高提示")
+    if a.lock_music:
+        guards.append("配乐锁定，剪点、音量与处理保持原样。只动独立可编辑层，无法分开时标出冲突")
     if a.json:
         print(json.dumps(dict(matched=matched, constraints=guards, preferences=preferences,
                               principles=principles, cards=cards), ensure_ascii=False, separators=(",", ":")))

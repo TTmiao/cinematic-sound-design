@@ -6,7 +6,7 @@
 
 Should the audience hear the sea before the window opens? A sound bridge can lead viewers outside. If the location is a reveal, hold it back. These two skills turn choices like this into source-linked decisions and test them against the same picture.
 
-[Install both skills](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/cinematic-sound-design-v0.3.0.zip) · [Watch the 10-second A/B with audio](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/window-ab.en.mp4) · [Illustrated guide](docs/guide.en.md) · [Release and checksums](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.0)
+[Install both skills](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/cinematic-sound-design-v0.3.1.zip) · [Watch the 10-second A/B with audio](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4) · [Illustrated guide](docs/guide.en.md) · [Release and checksums](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1)
 
 | Task | Skill | Result |
 |---|---|---|
@@ -17,7 +17,7 @@ Install either skill or both. The decisions are written in Chinese. English inst
 
 ## Listen first
 
-[![The window test. Click to open the MP4 with sound.](docs/assets/listen.en.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/window-ab.en.mp4)
+[![The window test. Click to open the MP4 with sound.](docs/assets/listen.en.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
 
 A runs for five seconds. The surf starts on the picture cut. In B, it starts 18 frames earlier. The latch and the picture stay fixed. Listen with your eyes closed once, then check the cut. The effects are synthetic test signals. Download the MP4 and use a local player if your browser is silent.
 
@@ -26,7 +26,7 @@ A runs for five seconds. The surf starts on the picture cut. In B, it starts 18 
 ## Ask your agent to install
 
 ```text
-Open https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.0 and obtain the ZIP and SHA256SUMS.txt.
+Open https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1 and obtain the ZIP and SHA256SUMS.txt.
 Check the SHA-256 and extract to a separate directory. Read docs/install.md and manifest.json.
 Use Python 3.10+ to run python -B scripts/install.py --plan. Confirm the intended skills root.
 Install both video-to-skill and cinematic-sound-design. Stop and report any conflicts.
@@ -50,7 +50,7 @@ The installer uses the standard library. Rendering and measurement require FFmpe
 
 ## Try these prompts
 
-- Use $cinematic-sound-design to protect the final two words of the narration. Keep the edit locked. Compare ducking only the pad with the current mix.
+- Use $cinematic-sound-design to protect the final two words of the narration. Keep the edit locked. [Keep the score locked](docs/guide.en.md#keep-an-approved-score-intact). Try lowering only a separate effects bed. If the mix is flattened, flag the masked words.
 - Use $cinematic-sound-design to treat nine titles as three groups. Identify which accents to remove. Give frame positions and one-variable listening checks.
 - Use $video-to-skill to find exceptions in these lessons. Show only new evidence, missing cases and a local budget. Do not call a model yet.
 

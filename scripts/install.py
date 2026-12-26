@@ -11,7 +11,7 @@ import sys
 
 BASE = Path(__file__).resolve().parents[1]
 NAMES = ("video-to-skill", "cinematic-sound-design")
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 PERSONAL = "cinematic-sound-design/taste/confirmed.json"
 
 

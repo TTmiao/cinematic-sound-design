@@ -17,17 +17,17 @@
 
 ## 1　取得文件
 
-在登录 GitHub 后打开 [v0.3.0](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.0)。下载[安装包](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/cinematic-sound-design-v0.3.0.zip)和[校验清单](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/SHA256SUMS.txt)，放在同一文件夹。安装包是专门打包的 ZIP。GitHub 自带的 Source code 归档校验值不同。
+在登录 GitHub 后打开 [v0.3.1](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1)。下载[安装包](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/cinematic-sound-design-v0.3.1.zip)和[校验清单](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/SHA256SUMS.txt)，放在同一文件夹。安装包是专门打包的 ZIP。GitHub 自带的 Source code 归档校验值不同。
 
 下面使用 PowerShell。在下载目录执行，解压目标必须是空闲的新路径。代码通过 ZIP 校验才能继续。macOS 或 Linux 可用 `shasum -a 256` 或 `sha256sum` 对照清单，使用文件管理器解压即可。
 
 ```powershell
-$name = 'cinematic-sound-design-v0.3.0.zip'
+$name = 'cinematic-sound-design-v0.3.1.zip'
 $line = @(Get-Content -LiteralPath 'SHA256SUMS.txt' | Where-Object { $_.EndsWith("  $name") })
 if ($line.Count -ne 1 -or (Get-FileHash -LiteralPath $name -Algorithm SHA256).Hash -ne $line[0].Substring(0,64)) { throw '校验失败，停止安装' }
 if (Test-Path -LiteralPath 'sound-kit') { throw '请选择新的解压目录' }
 Expand-Archive -LiteralPath $name -DestinationPath 'sound-kit'
-Set-Location -LiteralPath 'sound-kit/cinematic-sound-design-v0.3.0'
+Set-Location -LiteralPath 'sound-kit/cinematic-sound-design-v0.3.1'
 ```
 
 ## 2　先看计划
@@ -76,7 +76,9 @@ python -B scripts/install.py --verify
 
 首次取得依赖和分词表可能联网，离线时先用 `--encoding chars`。字符数不能冒充 token。run_text 的隔离开关可能随 CLI 版本变化。先做预演，参数不兼容时停止，保留已经生成的材料。无需在文件中填写密钥。
 
-## 已有 V02 或改过本机文件
+## 从旧版本升级或迁移本机修改
+
+从 v0.3.0 升级时，新的文件会与旧版不同。预演报告冲突是正常的保护措施。先在空目录验证补丁，再按下列步骤切换。
 
 1. 在安装目录之外备份两个完整技能目录，核对能恢复。尤其保留本地规则、私有案例和 `taste/confirmed.json`。
 2. 向一个全新的独立测试路径执行计划、安装、验证。比较新旧差异，不把旧的 scripts、旧目录索引和新版规则混搭。
@@ -86,7 +88,7 @@ python -B scripts/install.py --verify
 
 ## English
 
-Download the [release ZIP](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/cinematic-sound-design-v0.3.0.zip) and [SHA256SUMS.txt](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/SHA256SUMS.txt). Verify the SHA-256, extract to a fresh folder outside all skill directories and open the folder containing manifest.json. The GitHub source archive has a different checksum.
+Download the [release ZIP](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/cinematic-sound-design-v0.3.1.zip) and [SHA256SUMS.txt](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/SHA256SUMS.txt). Verify the SHA-256, extract to a fresh folder outside all skill directories and open the folder containing manifest.json. The GitHub source archive has a different checksum.
 
 ```bash
 python -B scripts/install.py --plan
