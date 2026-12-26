@@ -1,0 +1,795 @@
+{
+  "version": 3,
+  "legacy": {
+    "A": "B1",
+    "B": "M21",
+    "C": "M2",
+    "D": "M33",
+    "E": "M40",
+    "F": "M39"
+  },
+  "sources": {
+    "MrDjaN-Fos0": {
+      "alias": "B1",
+      "author": "Christopher Balladarez",
+      "kind": "transcript",
+      "seconds": 1682,
+      "url": "https://www.youtube.com/watch?v=MrDjaN-Fos0"
+    },
+    "WFplMDlHibY": {
+      "alias": "M21",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 417,
+      "url": "https://www.youtube.com/watch?v=WFplMDlHibY"
+    },
+    "XxsCsaX_LZs": {
+      "alias": "M2",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 949,
+      "url": "https://www.youtube.com/watch?v=XxsCsaX_LZs"
+    },
+    "XM-Esd1ONgs": {
+      "alias": "M33",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 977.961,
+      "url": "https://www.youtube.com/watch?v=XM-Esd1ONgs"
+    },
+    "V_ludWRPZso": {
+      "alias": "M40",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 681,
+      "url": "https://www.youtube.com/watch?v=V_ludWRPZso"
+    },
+    "3EwAAbxy3tI": {
+      "alias": "M39",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 301,
+      "url": "https://www.youtube.com/watch?v=3EwAAbxy3tI"
+    },
+    "7695715177496415515": {
+      "alias": "D64",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 58.666667,
+      "url": "https://www.douyin.com/video/7695715177496415515"
+    },
+    "7720523716760849702": {
+      "alias": "D10",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 22.452993,
+      "url": "https://www.douyin.com/video/7720523716760849702"
+    },
+    "7701241452830936347": {
+      "alias": "D51",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 63.998,
+      "url": "https://www.douyin.com/video/7701241452830936347"
+    },
+    "7717552103735954731": {
+      "alias": "D17",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 95.249,
+      "url": "https://www.douyin.com/video/7717552103735954731"
+    },
+    "7683072243164908836": {
+      "alias": "D91",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 75.535,
+      "url": "https://www.douyin.com/video/7683072243164908836"
+    },
+    "7698621678707936552": {
+      "alias": "D58",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 40.356009,
+      "url": "https://www.douyin.com/video/7698621678707936552"
+    },
+    "7704248339713314048": {
+      "alias": "D43",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 65.876,
+      "url": "https://www.douyin.com/video/7704248339713314048"
+    },
+    "3E3G8sU0gBk": {
+      "alias": "S233",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 36,
+      "url": "https://www.youtube.com/watch?v=3E3G8sU0gBk"
+    },
+    "U8amQr6pTOk": {
+      "alias": "S234",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 35,
+      "url": "https://www.youtube.com/watch?v=U8amQr6pTOk"
+    },
+    "uM19k3wnCt8": {
+      "alias": "M17",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 812.621,
+      "url": "https://www.youtube.com/watch?v=uM19k3wnCt8"
+    },
+    "ZZ50P4x7hRM": {
+      "alias": "S235",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 48.221,
+      "url": "https://www.youtube.com/watch?v=ZZ50P4x7hRM"
+    },
+    "Wdg2tfd5V3s": {
+      "alias": "B2",
+      "author": "Christopher Balladarez",
+      "kind": "transcript",
+      "seconds": 1045.321,
+      "url": "https://www.youtube.com/watch?v=Wdg2tfd5V3s"
+    },
+    "0TTfdDKkLmU": {
+      "alias": "B9",
+      "author": "Christopher Balladarez",
+      "kind": "transcript",
+      "seconds": 3179.021,
+      "url": "https://www.youtube.com/watch?v=0TTfdDKkLmU"
+    },
+    "dp_JIBJlHfQ": {
+      "alias": "B10",
+      "author": "Christopher Balladarez",
+      "kind": "transcript",
+      "seconds": 394,
+      "url": "https://www.youtube.com/watch?v=dp_JIBJlHfQ"
+    },
+    "XLNmOfzY9IM": {
+      "alias": "M10",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 1137.341,
+      "url": "https://www.youtube.com/watch?v=XLNmOfzY9IM"
+    },
+    "26HqxFOtauU": {
+      "alias": "M42",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 772,
+      "url": "https://www.youtube.com/watch?v=26HqxFOtauU"
+    },
+    "MK3X_lQErtw": {
+      "alias": "M54",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 736.181,
+      "url": "https://www.youtube.com/watch?v=MK3X_lQErtw"
+    },
+    "5fgF1ADzMhY": {
+      "alias": "M14",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 671,
+      "url": "https://www.youtube.com/watch?v=5fgF1ADzMhY"
+    },
+    "7688971898994150719": {
+      "alias": "D78",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 47.733333,
+      "url": "https://www.douyin.com/video/7688971898994150719"
+    },
+    "7696395835814251827": {
+      "alias": "D63",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 62.8,
+      "url": "https://www.douyin.com/video/7696395835814251827"
+    },
+    "7690787463136103706": {
+      "alias": "D73",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 35.03898,
+      "url": "https://www.douyin.com/video/7690787463136103706"
+    },
+    "7686388499414650121": {
+      "alias": "D85",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 63.321,
+      "url": "https://www.douyin.com/video/7686388499414650121"
+    },
+    "BTgD82BRsO8": {
+      "alias": "M5",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 1349,
+      "url": "https://www.youtube.com/watch?v=BTgD82BRsO8"
+    },
+    "EtrmMgVWvYg": {
+      "alias": "S76",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 84.621,
+      "url": "https://www.youtube.com/watch?v=EtrmMgVWvYg"
+    },
+    "Tky379YgKRg": {
+      "alias": "S126",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 98.061,
+      "url": "https://www.youtube.com/watch?v=Tky379YgKRg"
+    },
+    "tidEwlwk-UM": {
+      "alias": "S179",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 85,
+      "url": "https://www.youtube.com/watch?v=tidEwlwk-UM"
+    },
+    "uR52GsYFeEA": {
+      "alias": "S197",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 72,
+      "url": "https://www.youtube.com/watch?v=uR52GsYFeEA"
+    },
+    "sSfVE24_llk": {
+      "alias": "S229",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 48.681,
+      "url": "https://www.youtube.com/watch?v=sSfVE24_llk"
+    },
+    "7722755980970233129": {
+      "alias": "D05",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 32.577007,
+      "url": "https://www.douyin.com/video/7722755980970233129"
+    },
+    "0idW_qjC-BE": {
+      "alias": "M35",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 320,
+      "url": "https://www.youtube.com/watch?v=0idW_qjC-BE"
+    },
+    "6U7XcOmA_YQ": {
+      "alias": "M25",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 381,
+      "url": "https://www.youtube.com/watch?v=6U7XcOmA_YQ"
+    },
+    "P3Y6lTpuLhA": {
+      "alias": "M32",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 319,
+      "url": "https://www.youtube.com/watch?v=P3Y6lTpuLhA"
+    },
+    "3VbfyaY_cak": {
+      "alias": "S228",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 47.981,
+      "url": "https://www.youtube.com/watch?v=3VbfyaY_cak"
+    },
+    "eqqWMBU5y6c": {
+      "alias": "M41",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 338,
+      "url": "https://www.youtube.com/watch?v=eqqWMBU5y6c"
+    },
+    "i4xL_3DzF7c": {
+      "alias": "M29",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 964.061,
+      "url": "https://www.youtube.com/watch?v=i4xL_3DzF7c"
+    },
+    "5zJm3dKFlKc": {
+      "alias": "M56",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 1153.341,
+      "url": "https://www.youtube.com/watch?v=5zJm3dKFlKc"
+    },
+    "7709389316996222249": {
+      "alias": "D33",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 64.39,
+      "url": "https://www.douyin.com/video/7709389316996222249"
+    },
+    "7702718388585450767": {
+      "alias": "D47",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 68.167,
+      "url": "https://www.douyin.com/video/7702718388585450767"
+    },
+    "7713053702667472128": {
+      "alias": "D26",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 72.4,
+      "url": "https://www.douyin.com/video/7713053702667472128"
+    },
+    "7694933505217760527": {
+      "alias": "D65",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 38.366667,
+      "url": "https://www.douyin.com/video/7694933505217760527"
+    },
+    "kypeX_bLFzk": {
+      "alias": "M57",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 455,
+      "url": "https://www.youtube.com/watch?v=kypeX_bLFzk"
+    },
+    "7690789428096273700": {
+      "alias": "D71",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 60.883,
+      "url": "https://www.douyin.com/video/7690789428096273700"
+    },
+    "dzTLzhc6G6M": {
+      "alias": "M61",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 1090.401,
+      "url": "https://www.youtube.com/watch?v=dzTLzhc6G6M"
+    },
+    "7697517834758327602": {
+      "alias": "D61",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 63.6,
+      "url": "https://www.douyin.com/video/7697517834758327602"
+    },
+    "MQFCO70RiqI": {
+      "alias": "M51",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 918.401,
+      "url": "https://www.youtube.com/watch?v=MQFCO70RiqI"
+    },
+    "Kq4b69tAGXs": {
+      "alias": "M44",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 1001.901,
+      "url": "https://www.youtube.com/watch?v=Kq4b69tAGXs"
+    },
+    "PS2w-FMXQvI": {
+      "alias": "M3",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 396.381,
+      "url": "https://www.youtube.com/watch?v=PS2w-FMXQvI"
+    },
+    "PbI83pxxWEo": {
+      "alias": "M27",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 523,
+      "url": "https://www.youtube.com/watch?v=PbI83pxxWEo"
+    },
+    "z_DW4fxSXwo": {
+      "alias": "S117",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 48,
+      "url": "https://www.youtube.com/watch?v=z_DW4fxSXwo"
+    },
+    "jj4V6rg2fmw": {
+      "alias": "S192",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 65,
+      "url": "https://www.youtube.com/watch?v=jj4V6rg2fmw"
+    },
+    "HqFt3rDyiZ4": {
+      "alias": "M30",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 618.281,
+      "url": "https://www.youtube.com/watch?v=HqFt3rDyiZ4"
+    },
+    "7720946688931728680": {
+      "alias": "D01",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 42.633333,
+      "url": "https://www.douyin.com/video/7720946688931728680"
+    },
+    "7700130752276614419": {
+      "alias": "D53",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 67.967,
+      "url": "https://www.douyin.com/video/7700130752276614419"
+    },
+    "7701615090130226473": {
+      "alias": "D50",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 59.581995,
+      "url": "https://www.douyin.com/video/7701615090130226473"
+    },
+    "DFWPTscdifQ": {
+      "alias": "S173",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 25.301,
+      "url": "https://www.youtube.com/watch?v=DFWPTscdifQ"
+    },
+    "7720159854874168626": {
+      "alias": "D11",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 1747.615,
+      "url": "https://www.douyin.com/video/7720159854874168626"
+    },
+    "7712753933470469412": {
+      "alias": "D27",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 600.561,
+      "url": "https://www.douyin.com/video/7712753933470469412"
+    },
+    "7705299238678318371": {
+      "alias": "D40",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 42.466667,
+      "url": "https://www.douyin.com/video/7705299238678318371"
+    },
+    "7688974768489368878": {
+      "alias": "D77",
+      "author": "泡芙教剪辑🧁",
+      "kind": "screen",
+      "seconds": 122.323,
+      "url": "https://www.douyin.com/video/7688974768489368878"
+    },
+    "IUUx8Bp1KTY": {
+      "alias": "B20",
+      "author": "Christopher Balladarez",
+      "kind": "transcript",
+      "seconds": 301.301,
+      "url": "https://www.youtube.com/watch?v=IUUx8Bp1KTY"
+    },
+    "88aRiVjHUo0": {
+      "alias": "M19",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 1184.081,
+      "url": "https://www.youtube.com/watch?v=88aRiVjHUo0"
+    },
+    "eRQAbFchA4g": {
+      "alias": "M13",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 952.521,
+      "url": "https://www.youtube.com/watch?v=eRQAbFchA4g"
+    },
+    "CzE-qbru9iE": {
+      "alias": "M26",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 723.301,
+      "url": "https://www.youtube.com/watch?v=CzE-qbru9iE"
+    },
+    "qZXWl5e_-yU": {
+      "alias": "M28",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 427,
+      "url": "https://www.youtube.com/watch?v=qZXWl5e_-yU"
+    },
+    "c01Oqf69CC4": {
+      "alias": "M45",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 399,
+      "url": "https://www.youtube.com/watch?v=c01Oqf69CC4"
+    },
+    "SibvRXfGrgU": {
+      "alias": "M64",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 327,
+      "url": "https://www.youtube.com/watch?v=SibvRXfGrgU"
+    },
+    "WVQSOjkiRhk": {
+      "alias": "M9",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 655,
+      "url": "https://www.youtube.com/watch?v=WVQSOjkiRhk"
+    },
+    "hoqH0RAIVUg": {
+      "alias": "S217",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 58,
+      "url": "https://www.youtube.com/watch?v=hoqH0RAIVUg"
+    },
+    "r3s9pVrv12o": {
+      "alias": "S232",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 49,
+      "url": "https://www.youtube.com/watch?v=r3s9pVrv12o"
+    },
+    "UbSezb_3hjE": {
+      "alias": "S154",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 59.181,
+      "url": "https://www.youtube.com/watch?v=UbSezb_3hjE"
+    },
+    "XvVwtY7xdr4": {
+      "alias": "S218",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 52,
+      "url": "https://www.youtube.com/watch?v=XvVwtY7xdr4"
+    },
+    "2XMxPlbIT00": {
+      "alias": "M46",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 383,
+      "url": "https://www.youtube.com/watch?v=2XMxPlbIT00"
+    },
+    "OLoQUPdrCO4": {
+      "alias": "M15",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 793,
+      "url": "https://www.youtube.com/watch?v=OLoQUPdrCO4"
+    },
+    "IgtXcjIn7ic": {
+      "alias": "M63",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 671,
+      "url": "https://www.youtube.com/watch?v=IgtXcjIn7ic"
+    },
+    "YJgacUBZeU4": {
+      "alias": "M65",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 843.541,
+      "url": "https://www.youtube.com/watch?v=YJgacUBZeU4"
+    },
+    "gkWPmo7IeAQ": {
+      "alias": "S1",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 118,
+      "url": "https://www.youtube.com/watch?v=gkWPmo7IeAQ"
+    },
+    "F35ngFBHZMM": {
+      "alias": "S174",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 87.261,
+      "url": "https://www.youtube.com/watch?v=F35ngFBHZMM"
+    },
+    "Qb11rhX--_g": {
+      "alias": "S138",
+      "author": "Multiply Sound",
+      "kind": "transcript",
+      "seconds": 85.601,
+      "url": "https://www.youtube.com/watch?v=Qb11rhX--_g"
+    }
+  },
+  "corroboration": [
+    {
+      "key": "R3",
+      "note": "相同调性用于初选。仍需核对接缝和声，不采纳万能匹配的宣传表述。",
+      "anchors": {
+        "UbSezb_3hjE": [
+          9,
+          18,
+          26
+        ],
+        "XvVwtY7xdr4": [
+          8,
+          29,
+          37
+        ]
+      }
+    },
+    {
+      "key": "R11",
+      "note": "把动作模拟和情绪底色分开，重复出现的三层结构合并处理。",
+      "anchors": {
+        "7720946688931728680": [
+          36,
+          39,
+          41
+        ],
+        "7700130752276614419": [
+          48,
+          51,
+          56
+        ],
+        "z_DW4fxSXwo": [
+          7,
+          18,
+          32
+        ],
+        "2XMxPlbIT00": [
+          22,
+          29,
+          35,
+          43
+        ]
+      }
+    },
+    {
+      "key": "R8",
+      "note": "同期声中的偶然声响可保留记忆感，先检查可懂度。",
+      "anchors": {
+        "uM19k3wnCt8": [
+          696,
+          715,
+          731
+        ]
+      }
+    },
+    {
+      "key": "R2",
+      "note": "复查上升、留空、回归的次序。",
+      "anchors": {
+        "MrDjaN-Fos0": [
+          1613,
+          1632
+        ]
+      }
+    },
+    {
+      "key": "R30",
+      "note": "反向层与尾响的接点是另一种安排，按需试用。",
+      "anchors": {
+        "OLoQUPdrCO4": [
+          646
+        ]
+      }
+    },
+    {
+      "key": "R42",
+      "note": "补足较低音区是相反方向的例子。先听缺什么，再决定是否补。",
+      "anchors": {
+        "IgtXcjIn7ic": [
+          544,
+          551
+        ]
+      }
+    },
+    {
+      "key": "R15",
+      "note": "选择过渡后仍需查瞬态位置。",
+      "anchors": {
+        "YJgacUBZeU4": [
+          246,
+          255,
+          262,
+          270
+        ]
+      }
+    },
+    {
+      "key": "R4",
+      "note": "风格相距大时，另找后段拍点和入口。",
+      "anchors": {
+        "7713053702667472128": [
+          7,
+          9,
+          15,
+          57,
+          59
+        ]
+      }
+    },
+    {
+      "key": "P4",
+      "note": "分轨可按环境、动作、情绪职能再细分。",
+      "anchors": {
+        "7704248339713314048": [
+          6,
+          19,
+          29,
+          31,
+          52,
+          54
+        ],
+        "7698621678707936552": [
+          8,
+          27,
+          36
+        ],
+        "dp_JIBJlHfQ": [
+          269,
+          279,
+          286
+        ]
+      }
+    },
+    {
+      "key": "R1",
+      "note": "爬升后是否需要撞击，取决于台词和揭示重点。",
+      "anchors": {
+        "7717552103735954731": [
+          34,
+          38,
+          45
+        ],
+        "7694933505217760527": [
+          3,
+          6,
+          10,
+          22,
+          27
+        ]
+      }
+    },
+    {
+      "key": "R46",
+      "note": "拉片示例把后加的话语和动作、氛围底噪分开标注。",
+      "anchors": {
+        "7705299238678318371": [
+          24,
+          27,
+          30
+        ]
+      }
+    },
+    {
+      "key": "R24",
+      "note": "短版与长版的压低铺底做法相同，不能当成独立实验。",
+      "anchors": {
+        "gkWPmo7IeAQ": [
+          20
+        ]
+      }
+    },
+    {
+      "key": "R27",
+      "note": "短版同样演示两版的交叉淡化。",
+      "anchors": {
+        "F35ngFBHZMM": [
+          55
+        ]
+      }
+    },
+    {
+      "key": "R40",
+      "note": "运动、混乱和恢复各自需要不同的紧张或喘息空间。",
+      "anchors": {
+        "Qb11rhX--_g": [
+          0,
+          7,
+          14,
+          23,
+          27
+        ]
+      }
+    }
+  ]
+}

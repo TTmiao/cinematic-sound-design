@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频声音设计"
+  short_description: "按画面和旁白选音效、安排留白，生成可检验的分轨与 A/B 试听方案"
+  default_prompt: "用 $cinematic-sound-design 先看镜头和现有声音，保留锁定旁白，按段给出声音焦点、事件落点、分轨和单变量试听安排。"

@@ -1,0 +1,69 @@
+[简体中文](README.md) · [English](README.en.md)
+
+![Voice, ambience, and effects under a shared playhead.](docs/assets/cover.en.png)
+
+# Cinematic Sound Design
+
+Should the audience hear the sea before the window opens? A sound bridge can lead viewers outside. If the location is a reveal, hold it back. These two skills turn choices like this into source-linked decisions and test them against the same picture.
+
+[Install both skills](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/cinematic-sound-design-v0.3.0.zip) · [Watch the 10-second A/B with audio](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/window-ab.en.mp4) · [Illustrated guide](docs/guide.en.md) · [Release and checksums](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.0)
+
+| Task | Skill | Result |
+|---|---|---|
+| Plan sound for a cut | [cinematic-sound-design](skills/cinematic-sound-design/SKILL.md) | Scene priorities, cue positions, missing assets and audition checks |
+| Learn from new tutorials | [video-to-skill](skills/video-to-skill/SKILL.md) | Time-stamped evidence, candidate groups, coverage gaps and usage reports |
+
+Install either skill or both. The decisions are written in Chinese. English instructions and copyable prompts are included. The tools work with your own permitted audio. They do not synthesize speech, edit NLE projects or supply a third-party sound library.
+
+## Listen first
+
+[![The window test. Click to open the MP4 with sound.](docs/assets/listen.en.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.0/window-ab.en.mp4)
+
+A runs for five seconds. The surf starts on the picture cut. In B, it starts 18 frames earlier. The latch and the picture stay fixed. Listen with your eyes closed once, then check the cut. The effects are synthetic test signals. Download the MP4 and use a local player if your browser is silent.
+
+[Rebuild the example](examples/window/README.md) · [Source index](skills/cinematic-sound-design/references/sources.md)
+
+## Ask your agent to install
+
+```text
+Open https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.0 and obtain the ZIP and SHA256SUMS.txt.
+Check the SHA-256 and extract to a separate directory. Read docs/install.md and manifest.json.
+Use Python 3.10+ to run python -B scripts/install.py --plan. Confirm the intended skills root.
+Install both video-to-skill and cinematic-sound-design. Stop and report any conflicts.
+When the plan is clear, use --install, then --verify. Run the catalog check and the offline example.
+Preserve local preferences, existing work and global settings. Do not install extras or submit material.
+Report the two actual paths, verification status, missing optional tools and first prompt.
+```
+
+From the extracted folder, the same steps for Codex are below. See [install, upgrade and rollback](docs/install.md) for custom directories and existing installations.
+
+```bash
+python -B scripts/install.py --plan
+python -B scripts/install.py --install
+python -B scripts/install.py --verify
+python -B skills/cinematic-sound-design/scripts/select_rules.py --check
+```
+
+![Plan first. Add missing files only. Check the installed content.](docs/assets/install.en.png)
+
+The installer uses the standard library. Rendering and measurement require FFmpeg plus ffprobe. Token budgeting uses tiktoken. An optional model pass needs a compatible, authorized Codex CLI session.
+
+## Try these prompts
+
+- Use $cinematic-sound-design to protect the final two words of the narration. Keep the edit locked. Compare ducking only the pad with the current mix.
+- Use $cinematic-sound-design to treat nine titles as three groups. Identify which accents to remove. Give frame positions and one-variable listening checks.
+- Use $video-to-skill to find exceptions in these lessons. Show only new evidence, missing cases and a local budget. Do not call a model yet.
+
+## From observation to edit
+
+![Capture visible evidence, identify a condition, choose a rule and compare two versions.](docs/assets/workflow.en.png)
+
+The library contains 62 decisions across 32 scenes, retaining the original 16 IDs. [The index](skills/cinematic-sound-design/references/sources.md) links 84 videos by Multiply Sound, Christopher Balladarez and 泡芙教剪辑 to 374 distinct timestamps. Source material comes from visible transcripts or sampled screens. The tests, transfer conditions and expected feelings are editorial judgments.
+
+![Measured input and output for two runs on the same 63 sources.](docs/assets/tokens.en.png)
+
+Two isolated runs used the same selected evidence. The full pass used 37,436 model tokens. The grouped pass used 22,600, a 39.6% reduction. Four sources required manual follow-up. A local rerun with the reviewed index needed no model call. See the [measurement notes](docs/benchmark.md) for scope and limitations.
+
+[Offline lesson exercise](examples/lessons/README.md) · [File layout and guide](docs/guide.en.md) · [Changelog](CHANGELOG.md)
+
+Source links are for verification. Rights to the referenced works remain with the creators. Use authorized assets. Keep full transcripts, client media, personal notes and credentials out of the repository.

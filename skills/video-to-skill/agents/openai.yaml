@@ -1,0 +1,4 @@
+interface:
+  display_name: "教程知识提炼"
+  short_description: "按来源和时间增量提炼教程，合并重复做法，核验出处与实际模型用量"
+  default_prompt: "用 $video-to-skill 检查这些教程中未吸收的做法，先做本地预算，保留出处、反例和验证方式，区分实际用量与文本计数。"

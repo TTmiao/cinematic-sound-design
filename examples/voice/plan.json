@@ -1,0 +1,39 @@
+{
+  "fps": "30000/1001",
+  "duration_frame": 250,
+  "events": [
+    {
+      "track": "vo",
+      "label": "01 介绍展品",
+      "start_frame": 10,
+      "end_frame": 116,
+      "purpose": "保留专名末字"
+    },
+    {
+      "track": "ambience",
+      "label": "02 展厅",
+      "start_frame": 98,
+      "end_frame": 240,
+      "fade_in_frame": 18,
+      "fade_out_frame": 12,
+      "gain_db": -9,
+      "purpose": "跨镜维持空间，不遮盖前句"
+    },
+    {
+      "track": "foley",
+      "label": "02 门闩",
+      "offset_frame": 3,
+      "source_focus_frame": 9,
+      "focus_frame": 120,
+      "end_frame": 135,
+      "fade_out_frame": 4,
+      "purpose": "接触声在第 120 帧，核查是否影响前一句"
+    },
+    {
+      "track": "silence",
+      "label": "03 留白",
+      "start_frame": 240,
+      "end_frame": 250
+    }
+  ]
+}
