@@ -2,7 +2,7 @@
 
 # From a lesson to a cue
 
-![A four-step workflow with a review loop](assets/workflow.en.png)
+<a href="assets/workflow.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/workflow.en.png">![A four-step workflow with a review loop](assets/workflow.en.png)</picture></a>
 
 Run these examples from the extracted kit. The built-in catalog uses Chinese keys. A host can translate the selected recommendations in its reply.
 
@@ -37,7 +37,7 @@ Use whole frames with fps or seconds without the _frame suffix. File paths are r
 
 ## Compare one change
 
-[![Synthetic test footage, with the surf 18 frames early](assets/listen.en.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
+[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.en.png">![Synthetic test footage, with the surf 18 frames early](assets/listen.en.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
 
 ```bash
 python -B examples/window/make_demo.py --out window-test --render

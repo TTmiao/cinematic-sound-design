@@ -2,7 +2,7 @@
 
 [中文首页](../README.md) · [English summary](#english-summary) · [本地提炼练习](../examples/lessons/README.md)
 
-![逐源和合并模式的实际消耗](assets/tokens.zh-CN.png)
+<a href="assets/tokens.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/tokens.zh-CN.png">![逐源和合并模式的实际消耗](assets/tokens.zh-CN.png)</picture></a>
 
 ## 核查范围
 
@@ -74,7 +74,7 @@ python -B skills/cinematic-sound-design/scripts/select_rules.py --scene 展厅�
 
 ## English summary
 
-![The two extraction passes](assets/tokens.en.png)
+<a href="assets/tokens.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/tokens.en.png">![The two extraction passes](assets/tokens.en.png)</picture></a>
 
 The inventory contained 424 items. A focused comparison used 42 timestamped transcripts and 21 sets of screen observations. Both passes received the same 7,054-token evidence block. Full candidates used 37,436 model tokens. Grouped suggestions used 22,600. Together the two comparison calls consumed 60,036 tokens. The grouped output had fewer fields and missed four sources. Three were incorporated after review and one lacked sufficient detail. An unchanged local rerun skipped all 63 reviewed inputs.
 

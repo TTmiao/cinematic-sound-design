@@ -1,6 +1,6 @@
 [简体中文](README.md) · [English](README.en.md)
 
-![视频声音设计。旁白、环境和效果三条声音轨经过同一条播放头。](docs/assets/cover.zh-CN.png)
+<a href="docs/assets/cover.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/cover.zh-CN.png">![视频声音设计。旁白、环境和效果三条声音轨经过同一条播放头。](docs/assets/cover.zh-CN.png)</picture></a>
 
 # 视频声音设计
 
@@ -17,7 +17,7 @@
 
 ## 先听一个区别
 
-[![窗外的海。点击打开带声音的 A/B 示例。](docs/assets/listen.zh-CN.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4)
+[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.zh-CN.png">![窗外的海。点击打开带声音的 A/B 示例。](docs/assets/listen.zh-CN.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4)
 
 前 5 秒是 A，海声与画面同时切入。后 5 秒是 B，海声提前 18 帧，门闩的位置保持不变。先闭眼听一次，再看窗外景色出现的时刻。示例用程序生成的测试声，不含课程原片。浏览器没有声音时请下载 MP4，用系统播放器打开。
 
@@ -46,7 +46,7 @@ python -B scripts/install.py --verify
 python -B skills/cinematic-sound-design/scripts/select_rules.py --check
 ```
 
-![安装时先预演，再补全缺失文件，最后回读校验。](docs/assets/install.zh-CN.png)
+<a href="docs/assets/install.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/install.zh-CN.png">![安装时先预演，再补全缺失文件，最后回读校验。](docs/assets/install.zh-CN.png)</picture></a>
 
 安装器使用 Python 标准库。查看规则和检查事件表不需要网络。混音与测量需要 FFmpeg 和 ffprobe。精确计算本地文本 token 可装 tiktoken。批量模型提炼另需兼容的 Codex CLI 和登录授权。安装器不会替你安装这些软件。
 
@@ -70,7 +70,7 @@ python -B skills/cinematic-sound-design/scripts/select_rules.py --check
 
 ## 一条规则怎样进入项目
 
-![从可见证据提炼条件，根据叙事选用规则，最后用相同画面复听。](docs/assets/workflow.zh-CN.png)
+<a href="docs/assets/workflow.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/workflow.zh-CN.png">![从可见证据提炼条件，根据叙事选用规则，最后用相同画面复听。](docs/assets/workflow.zh-CN.png)</picture></a>
 
 - **拆解。** 记录哪一条声音动了、相对什么位置、材料能证明什么。
 - **抽象。** 区分做法、关系、期望感受和迁移条件。把不适用的情形一并保留。
@@ -81,7 +81,7 @@ python -B skills/cinematic-sound-design/scripts/select_rules.py --check
 
 ## 实测用了多少 token
 
-![完整候选与短候选的输入和输出分开计量。](docs/assets/tokens.zh-CN.png)
+<a href="docs/assets/tokens.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/tokens.zh-CN.png">![完整候选与短候选的输入和输出分开计量。](docs/assets/tokens.zh-CN.png)</picture></a>
 
 同一批 63 份材料，两次独立调用。逐源候选共 37,436 个模型 token，合并候选共 22,600 个，少 39.6%。合并模式漏列了 4 个来源，已回查。在已审阅且内容未变的情况下重跑，63 份材料全部跳过。具体差异受材料、模型与运行环境影响。
 

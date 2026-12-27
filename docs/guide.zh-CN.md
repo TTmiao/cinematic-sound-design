@@ -4,7 +4,7 @@
 
 想快速试一次，请先用[窗外的海](../examples/window/README.md)。下文的命令从解压包根目录执行。脚本只读本地数据，明确选择写入结果、生成试听或启动提炼调用时会在对应步骤说明。
 
-![四步决策流程](assets/workflow.zh-CN.png)
+<a href="assets/workflow.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/workflow.zh-CN.png">![四步决策流程](assets/workflow.zh-CN.png)</picture></a>
 
 ## 1　拿到片子先明确哪件事更重要
 
@@ -53,7 +53,7 @@ python -B skills/cinematic-sound-design/scripts/cue.py examples/voice/plan.json 
 
 ## 3　做一个能听明白的 A/B
 
-[![窗外的海，B 的海声提前 0.60 秒](assets/listen.zh-CN.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4)
+[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.zh-CN.png">![窗外的海，B 的海声提前 0.60 秒](assets/listen.zh-CN.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4)
 
 1. 把两个版本放到同一起点。先听效果或对白独奏，再听全混。不要用主输出音量不同的版本比好坏。
 2. 第一遍只听前一句，能不能复述末字。第二遍看动作，判断声音落在准备、接触还是余响。第三遍在小音量或单声道里听是否仍清楚。

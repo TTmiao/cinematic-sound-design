@@ -1,6 +1,6 @@
 [简体中文](README.md) · [English](README.en.md)
 
-![Voice, ambience, and effects under a shared playhead.](docs/assets/cover.en.png)
+<a href="docs/assets/cover.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/cover.en.png">![Voice, ambience, and effects under a shared playhead.](docs/assets/cover.en.png)</picture></a>
 
 # Cinematic Sound Design
 
@@ -17,7 +17,7 @@ Install either skill or both. The decisions are written in Chinese. English inst
 
 ## Listen first
 
-[![The window test. Click to open the MP4 with sound.](docs/assets/listen.en.png)](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
+[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.en.png">![The window test. Click to open the MP4 with sound.](docs/assets/listen.en.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
 
 A runs for five seconds. The surf starts on the picture cut. In B, it starts 18 frames earlier. The latch and the picture stay fixed. Listen with your eyes closed once, then check the cut. The effects are synthetic test signals. Download the MP4 and use a local player if your browser is silent.
 
@@ -44,7 +44,7 @@ python -B scripts/install.py --verify
 python -B skills/cinematic-sound-design/scripts/select_rules.py --check
 ```
 
-![Plan first. Add missing files only. Check the installed content.](docs/assets/install.en.png)
+<a href="docs/assets/install.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/install.en.png">![Plan first. Add missing files only. Check the installed content.](docs/assets/install.en.png)</picture></a>
 
 The installer uses the standard library. Rendering and measurement require FFmpeg plus ffprobe. Token budgeting uses tiktoken. An optional model pass needs a compatible, authorized Codex CLI session.
 
@@ -56,11 +56,11 @@ The installer uses the standard library. Rendering and measurement require FFmpe
 
 ## From observation to edit
 
-![Capture visible evidence, identify a condition, choose a rule and compare two versions.](docs/assets/workflow.en.png)
+<a href="docs/assets/workflow.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/workflow.en.png">![Capture visible evidence, identify a condition, choose a rule and compare two versions.](docs/assets/workflow.en.png)</picture></a>
 
 The library contains 62 decisions across 32 scenes, retaining the original 16 IDs. [The index](skills/cinematic-sound-design/references/sources.md) links 84 videos by Multiply Sound, Christopher Balladarez and 泡芙教剪辑 to 374 distinct timestamps. Source material comes from visible transcripts or sampled screens. The tests, transfer conditions and expected feelings are editorial judgments.
 
-![Measured input and output for two runs on the same 63 sources.](docs/assets/tokens.en.png)
+<a href="docs/assets/tokens.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/tokens.en.png">![Measured input and output for two runs on the same 63 sources.](docs/assets/tokens.en.png)</picture></a>
 
 Two isolated runs used the same selected evidence. The full pass used 37,436 model tokens. The grouped pass used 22,600, a 39.6% reduction. Four sources required manual follow-up. A local rerun with the reviewed index needed no model call. See the [measurement notes](docs/benchmark.md) for scope and limitations.
 

@@ -2,7 +2,7 @@
 
 [看中文版 MP4](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4) · [English MP4](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
 
-![B 的时间线](../../docs/assets/listen.zh-CN.png)
+<a href="../../docs/assets/listen.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.zh-CN.png">![B 的时间线](../../docs/assets/listen.zh-CN.png)</picture></a>
 
 从解压目录运行。只需 Python 标准库即可产生三个合成测试声和两份事件表。加 `--render` 还会调用本机 FFmpeg 与 ffprobe，生成 A.wav 和 B.wav，并测量响度。请给出全新的输出文件夹。
 

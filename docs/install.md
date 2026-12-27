@@ -2,7 +2,7 @@
 
 # 安装、升级和回退
 
-![三个命令与冲突分支](assets/install.zh-CN.png)
+<a href="assets/install.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/install.zh-CN.png">![三个命令与冲突分支](assets/install.zh-CN.png)</picture></a>
 
 ## 先选范围
 
