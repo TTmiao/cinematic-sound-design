@@ -9,6 +9,19 @@
     "F": "M39"
   },
   "sources": {
+    "openai-3d-audio": {
+      "alias": "A1",
+      "author": "OpenAI Developers",
+      "kind": "article",
+      "title": "How to make your 3D worlds sound better",
+      "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better",
+      "sections": {
+        "weightless": "Weightless",
+        "lapesanteur": "L’Apesanteur",
+        "bassin-2": "Bassin 2",
+        "razorline": "Razorline"
+      }
+    },
     "MrDjaN-Fos0": {
       "alias": "B1",
       "author": "Christopher Balladarez",
@@ -596,6 +609,19 @@
       "kind": "transcript",
       "seconds": 85.601,
       "url": "https://www.youtube.com/watch?v=Qb11rhX--_g"
+    },
+    "TQr545tU3LQ": {
+      "alias": "F1",
+      "author": "Film Editing Pro",
+      "kind": "transcript",
+      "seconds": 488,
+      "url": "https://www.youtube.com/watch?v=TQr545tU3LQ",
+      "title": "Editing Good vs. Bad Sound Design (Tutorial)",
+      "published": "2026-12-14",
+      "review": {
+        "revision": "0d4037f1cb48765b21d47999abefaae947959ecd34ec2df7d848324983ac76f7",
+        "selected_sha256": "d39def0f95f695381caad337450c160495829c642d4b54e48e3fc7e3ac5aadef"
+      }
     }
   },
   "corroboration": [

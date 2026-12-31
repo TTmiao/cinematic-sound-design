@@ -232,7 +232,7 @@ class Evidence(Folder):
 class Catalog(unittest.TestCase):
     def test_integrity(self):
         rules, theory, scenes, prefs, source=select_rules.catalog()
-        self.assertEqual((len(rules),len(theory),len(scenes),len(source['sources'])),(62,7,32,84))
+        self.assertEqual((len(rules),len(theory),len(scenes),len(source['sources'])),(74,8,37,86))
         self.assertEqual(prefs,[])
         for row in [*rules.values(),*source['corroboration']]:
             for v in row["anchors"]:
@@ -261,6 +261,35 @@ class Catalog(unittest.TestCase):
         cli(f,"--scene","片头揭示","--limit","0",ok=False)
 
 
+    def test_effects_and_soundscapes(self):
+        rules, _, scenes, _, data = select_rules.catalog()
+        self.assertEqual(select_rules.select(rules, scenes, None, "图卡压字", None, voice=True)[0], "R60")
+        self.assertEqual(scenes["拍间衔接"][:2], ["R61", "R62"])
+        for scene, first in (("主观沉浸", "R63"), ("空间穿越", "R65"), ("物理形变", "R66")):
+            self.assertEqual(scenes[scene][0], first)
+        for i in range(59, 71):
+            k = f"R{i}"
+            refs = select_rules.citations(k, rules[k], data)
+            self.assertTrue(refs)
+            for ref in refs:
+                if i < 63:
+                    self.assertEqual(ref["alias"], "F1")
+                    self.assertIn(f"&t={ref['seconds'][0]}s", ref["link"])
+                else:
+                    self.assertEqual(ref["kind"], "article")
+                    self.assertNotIn("seconds", ref)
+                    self.assertTrue(ref["section"])
+                    self.assertIn(ref["link"], (C/"references/sources.md").read_text(encoding="utf8"))
+
+    def test_article_anchors(self):
+        rows = read(C/"techniques/rules.json")
+        original = select_rules.read
+        for bad in ([], [30], ["unknown"], ["weightless", "weightless"]):
+            next(r for r in rows if r["key"] == "R65")["anchors"] = {"openai-3d-audio": bad}
+            with patch.object(select_rules, "read", lambda name: rows if name == "techniques/rules.json" else original(name)):
+                with self.assertRaisesRegex(ValueError, "Bad evidence for R65"):
+                    select_rules.catalog()
+
     def test_locked_interview(self):
         tool = C / "scripts/select_rules.py"
         args = ["--scene", "口播访谈", "--voice", "--no-tonal", "--json"]
@@ -279,7 +308,9 @@ class Catalog(unittest.TestCase):
     def test_constraints_on_explicit_ids(self):
         tool = C / "scripts/select_rules.py"
         for code, flag in (("R10","--surprise"), ("R58","--surprise"),
-                           ("R12","--no-tonal"), ("R37","--lock-music")):
+                           ("R12","--no-tonal"), ("R37","--lock-music"),
+                           ("R62","--surprise"), ("R62","--no-tonal"),
+                           ("R68","--lock-music"), ("R68","--no-tonal"), ("R68","--surprise")):
             result = cli(tool, "--ids", "R14", code, flag, ok=False)
             self.assertIn(code, result.stderr)
             self.assertEqual(result.stdout, "")
@@ -311,6 +342,9 @@ class Catalog(unittest.TestCase):
                 self.assertTrue(ids, (scene, flags))
             if locked:
                 self.assertFalse(edits.intersection(ids), (scene, flags))
+                self.assertNotIn("R68", ids)
+            if surprise or tonal:
+                self.assertFalse({"R62", "R68"}.intersection(ids))
             if surprise:
                 self.assertFalse(select_rules.ANTICIPATION.intersection(ids))
             if tonal:
@@ -411,7 +445,7 @@ class Installer(Folder):
     def test_reject_bad_package_and_unsafe_dest(self):
         p=self.p/"fake"
         p.mkdir()
-        (p/"manifest.json").write_text('{"version":"0.3.1","files":{}}',encoding="utf8")
+        (p/"manifest.json").write_text(json.dumps({"version": install.VERSION, "files": {}}), encoding="utf8")
         with self.assertRaises(ValueError):
             install.package(p)
         for dest in (ROOT, ROOT/"skills", Path("relative")):

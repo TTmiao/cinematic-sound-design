@@ -19,6 +19,20 @@ python -B skills/cinematic-sound-design/scripts/cue.py examples/voice/plan.json 
 
 The scene key means a live-action transition. Other useful keys are 口播访谈 for interviews, 配音对齐 for narration sync, 文字动效 for typography, 混音复查 for mix checks and 片头揭示 for opening reveals. Use `--list` to see all available keys. The default brief contains up to three decisions. Add `--json` for a machine-readable result.
 
+### Five new scenes
+
+Use these keys with `--scene`. Add `--brief` for up to three decisions.
+
+| Scene | What to compare |
+|---|---|
+| 图卡压字 | With `--voice`, reduce or mute just the title effect that masks a word. |
+| 拍间衔接 | Keep the two main beats fixed and compare an intentional gap with a short passing sound. |
+| 主观沉浸 | Keep the wind continuous as the character holds their breath. Match the next breath to exertion. |
+| 空间穿越 | Follow the listener past a machine or across the waterline. Check distance and obstruction separately. |
+| 物理形变 | Fix the contact frame. Compare changes in texture before trying a natural musical pause. |
+
+Use `--ids R69 R70 --sources` for [separate effects prompts](../skills/cinematic-sound-design/cases/contrasts.md#单独生成机械声). The selector does not submit a generation request. When reading `--sources --json`, check each source's `kind`. Videos include a `seconds` array. Articles include a `section` name and a direct `link`.
+
 ### Keep an approved score intact
 
 ```bash
@@ -37,7 +51,7 @@ Use whole frames with fps or seconds without the _frame suffix. File paths are r
 
 ## Compare one change
 
-[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.en.png">![Synthetic test footage, with the surf 18 frames early](assets/listen.en.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
+[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.en.png">![Synthetic test footage, with the surf 18 frames early](assets/listen.en.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/window-ab.en.mp4)
 
 ```bash
 python -B examples/window/make_demo.py --out window-test --render

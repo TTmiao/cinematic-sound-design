@@ -1,5 +1,13 @@
 # 更新记录
 
+## v0.4.0 · 图卡、拍间衔接与空间声景
+
+- 从 Film Editing Pro 整理 R59–R62。隔离落选音效，逐处判断图卡是否遮挡台词，按空档选择短声或长声。新增图卡压字、拍间衔接和原则 T8。
+- 从 OpenAI Developers 制作说明整理 R63–R70。按身体负荷设计呼吸，单独中断声源，根据距离、遮挡、材料和介质调整声场，利用乐句停顿，分开循环和触发声，逐声源写提示词。新增主观沉浸、空间穿越、物理形变。
+- 现有 74 张卡、8 条原则和 37 种场景。视频来源用 `seconds` 定位，新增的文章来源用 `section` 和带章节的 `link` 定位。配乐锁定时跳过 R68。课程提炼技能、混音脚本和 A/B 示例沿用上一版。
+
+Twelve new decisions cover dialogue masking, rhythm and spatial storytelling. The selector now supports five more scene queries and article citations. JSON consumers should check the source kind before reading timestamps.
+
 ## v0.3.1 · 配乐锁定与预告限制
 
 - `--no-tonal` 只排除调性或音高提示。新增 `--lock-music` 保护原配乐时间、混音与处理，可组合使用。只有混合音轨时提示保留原混。

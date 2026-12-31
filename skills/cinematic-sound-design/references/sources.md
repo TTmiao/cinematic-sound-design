@@ -1,13 +1,25 @@
 # 公开证据与应用边界
 
-这里列出实际用于决策的 84 条视频。来源索引使用视频 ID，不随频道排序变动。Multiply Sound 54 条，Christopher Balladarez 5 条，泡芙教剪辑 25 条。前两者依据可见文字稿，抖音依据抽样画面、时间线和屏幕文字。分秒是查找入口，按行首或画面采样点向下取整。跳到附近后请核对上一句和下一句。
+这里列出实际用于决策的 85 条视频。来源索引使用视频 ID，不随频道排序变动。Multiply Sound 54 条，Christopher Balladarez 5 条，泡芙教剪辑 25 条，Film Editing Pro 1 条。三个 YouTube 频道依据可见文字稿，抖音依据抽样画面、时间线和屏幕文字。分秒是查找入口，按行首或画面采样点向下取整。跳到附近后请核对上一句和下一句。
 
 - [Multiply Sound](https://www.youtube.com/@Multiplysound/videos) 的 M 表示长视频，S 表示短片。
 - [Christopher Balladarez](https://www.youtube.com/@ChristopherBalladarez/videos) 的索引以 B 开头。
 - [泡芙教剪辑](https://v.douyin.com/BmXNCQMz9Kw/) 的 D 编号对应本次目录。按链接进入后手动定位秒数。
+- [Film Editing Pro](https://www.youtube.com/@FilmEditingPro/videos) 的 F1 对应 [Editing Good vs. Bad Sound Design (Tutorial)](https://www.youtube.com/watch?v=TQr545tU3LQ)，2026-12-14 发布，片长 8:08。核对英文转写 62 段（0:00–8:01）和章节。6:00 起为课程介绍。未试听，听感为作者描述，试验步骤与撤回条件为应用建议。
 - 首批卡的 A、B、C、D、E、F 依次映射至 B1、M21、M2、M33、M40、M39。旧卡的单个字母和新的字母加数字各自独立。
 
-[结构化目录](catalog.json)保留作者、平台、时长和补充证据。[决策卡](../techniques/rules.json)保留原有 16 条和新增 46 条。锚点共引用 421 次，按视频与秒数去重为 374 个。画面与字幕并不能验证声音质感。给项目的处理建议、禁用条件和对比方法由本工具归纳，实际结果需另行试听。未明示的参数均属未说明。引用不授予视频、配乐或音效素材的使用权。
+[结构化目录](catalog.json)共 85 条视频和 1 篇文章。[决策卡](../techniques/rules.json)包括 R1–R70 和 P1–P4。视频锚点引用 456 次，按视频与秒数去重为 408 个。文章按章节引用 11 次。画面与字幕并不能验证声音质感。给项目的处理建议、禁用条件和对比方法由本工具归纳，实际结果需另行试听。未明示的参数均属未说明。引用不授予视频、配乐或音效素材的使用权。
+
+## A1 · OpenAI Developers 制作说明
+
+从 [CASH 卡师三张长图](https://x.com/cashinmyhouse/status/2138226533273862426)追到[官方演示](https://x.com/OpenAIDevs/status/2137989116163707147)和[制作说明](https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better)。图上 16 处是剪辑版的声音标签，不能当作完整提示词或各独立案例的时间码。下列制作细节来自文章，未独立试听。七项提示词写法和视频迁移方法为归纳。
+
+- [Weightless](https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better#weightless) · 泵的相对位置、风扇负载与独立循环，R65、R66、R69、R70。
+- [L’Apesanteur](https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better#lapesanteur) · 水体状态与音乐停顿，R66、R68、R70。
+- [Bassin 2](https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better#bassin-2) · 听者跨水面，R67。
+- [Razorline](https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better#razorline) · 负荷、呼吸空档与雨雷拆分，R63、R64、R69。
+
+## 视频定位
 
 | 来源 | 作者 | 先看这些位置 | 决策 |
 |---|---|---|---|
@@ -95,3 +107,4 @@
 | [S233](https://www.youtube.com/watch?v=3E3G8sU0gBk&t=8s) | Multiply Sound | 0:08 · 0:17 · 0:24 · 0:32 | R18 |
 | [S234](https://www.youtube.com/watch?v=U8amQr6pTOk&t=0s) | Multiply Sound | 0:00 · 0:08 · 0:16 · 0:24 · 0:31 | R18、R19 |
 | [S235](https://www.youtube.com/watch?v=ZZ50P4x7hRM&t=8s) | Multiply Sound | 0:08 · 0:16 · 0:24 · 0:33 · 0:45 | R21 |
+| [F1](https://www.youtube.com/watch?v=TQr545tU3LQ&t=30s) | Film Editing Pro | 0:30 · 0:38 · 0:42 · 0:48 · 0:57 · 1:06 · 1:13 · 1:27 · 1:36 · 1:41 · 1:49 · 1:54 · 2:00 · 2:11 · 2:17 · 2:29 · 2:39 · 2:54 · 3:01 · 3:10 · 3:17 · 3:33 · 3:39 · 3:51 · 4:00 · 4:08 · 4:16 · 4:25 · 4:40 · 4:48 · 5:01 · 5:16 · 5:24 · 5:33 | R59、R60、R61、R62 |

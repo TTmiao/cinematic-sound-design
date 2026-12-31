@@ -1,12 +1,12 @@
 [简体中文](README.md) · [English](README.en.md)
 
-<a href="docs/assets/cover.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/cover.zh-CN.png">![视频声音设计。旁白、环境和效果三条声音轨经过同一条播放头。](docs/assets/cover.zh-CN.png)</picture></a>
+<a href="docs/assets/cover.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@v0.4.0/docs/assets/cover.zh-CN.png">![视频声音设计。旁白、环境和效果三条声音轨经过同一条播放头。](docs/assets/cover.zh-CN.png)</picture></a>
 
 # 视频声音设计
 
 **窗还没开，要不要先听见海？** 如果想把观众带到室外，可以让海声先来。若窗外的地点必须保密，就等画面揭晓。这个项目把这样的取舍写成可追溯的规则，再用两版声音比较结果。
 
-[下载双技能安装包](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/cinematic-sound-design-v0.3.1.zip) · [看 10 秒有声示例](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4) · [图文手册](docs/guide.zh-CN.md) · [版本和校验值](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1)
+[下载双技能安装包](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/cinematic-sound-design-v0.4.0.zip) · [看 10 秒有声示例](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/window-ab.zh-CN.mp4) · [图文手册](docs/guide.zh-CN.md) · [版本和校验值](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.4.0)
 
 | 想做什么 | 使用哪个技能 | 得到什么 |
 |---|---|---|
@@ -17,7 +17,7 @@
 
 ## 先听一个区别
 
-[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.zh-CN.png">![窗外的海。点击打开带声音的 A/B 示例。](docs/assets/listen.zh-CN.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4)
+[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.zh-CN.png">![窗外的海。点击打开带声音的 A/B 示例。](docs/assets/listen.zh-CN.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/window-ab.zh-CN.mp4)
 
 前 5 秒是 A，海声与画面同时切入。后 5 秒是 B，海声提前 18 帧，门闩的位置保持不变。先闭眼听一次，再看窗外景色出现的时刻。示例用程序生成的测试声，不含课程原片。浏览器没有声音时请下载 MP4，用系统播放器打开。
 
@@ -28,7 +28,7 @@
 复制以下文字交给有本机文件权限的助手，仓库需要访问权限时请先登录 GitHub。
 
 ```text
-请从 https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1 获取 v0.3.1 安装包和 SHA256SUMS.txt。
+请从 https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.4.0 获取 v0.4.0 安装包和 SHA256SUMS.txt。
 核对 ZIP 的 SHA-256，解压到独立目录。阅读 docs/install.md 和 manifest.json。
 用本机 Python 3.10+ 执行 python -B scripts/install.py --plan，核对当前宿主和目标路径。
 安装 video-to-skill、cinematic-sound-design 两个技能。若已存在修改或多余文件，先停下列出冲突。
@@ -77,7 +77,9 @@ python -B skills/cinematic-sound-design/scripts/select_rules.py --check
 - **制作。** 每段只定一个焦点。按旁白、悬念和素材约束选择少量卡片，落到具体帧。
 - **检验。** 先分轨再全混。每个窗口只动一个条件，听完再决定是否沿用。个人标准只记明确确认过的偏好。
 
-现有 [62 条决策](skills/cinematic-sound-design/techniques/rules.json) 覆盖 [32 种场景](skills/cinematic-sound-design/scenarios/routes.json)。保留早期 16 条的编号和证据，补充 46 条。来源为 Multiply Sound、Christopher Balladarez 和泡芙教剪辑。可从[证据索引](skills/cinematic-sound-design/references/sources.md)定位到 84 条视频和 374 个不同时间点。材料分为公开字幕和抽样画面，两者均不足以代替项目试听。
+[74 条决策](skills/cinematic-sound-design/techniques/rules.json)覆盖 [37 种场景](skills/cinematic-sound-design/scenarios/routes.json)。[证据索引](skills/cinematic-sound-design/references/sources.md)可定位到 85 条视频中的 408 个时间点和 1 篇制作文章的 4 个章节。
+
+v0.4.0 新增 12 条决策。遇到图卡声盖住台词、主拍之间缺少动作感，试试 Film Editing Pro 的两个案例。想让观众听出人物正在屏息、设备从身边经过，或水体失重后重新落下，可查 OpenAI 的三个声景案例和[独立音效提示词示例](skills/cinematic-sound-design/cases/contrasts.md#单独生成机械声)。
 
 ## 实测用了多少 token
 

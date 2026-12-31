@@ -1,12 +1,12 @@
 [简体中文](README.md) · [English](README.en.md)
 
-<a href="docs/assets/cover.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/cover.en.png">![Voice, ambience, and effects under a shared playhead.](docs/assets/cover.en.png)</picture></a>
+<a href="docs/assets/cover.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@v0.4.0/docs/assets/cover.en.png">![Voice, ambience, and effects under a shared playhead.](docs/assets/cover.en.png)</picture></a>
 
 # Cinematic Sound Design
 
 Should the audience hear the sea before the window opens? A sound bridge can lead viewers outside. If the location is a reveal, hold it back. These two skills turn choices like this into source-linked decisions and test them against the same picture.
 
-[Install both skills](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/cinematic-sound-design-v0.3.1.zip) · [Watch the 10-second A/B with audio](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4) · [Illustrated guide](docs/guide.en.md) · [Release and checksums](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1)
+[Install both skills](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/cinematic-sound-design-v0.4.0.zip) · [Watch the 10-second A/B with audio](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/window-ab.en.mp4) · [Illustrated guide](docs/guide.en.md) · [Release and checksums](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.4.0)
 
 | Task | Skill | Result |
 |---|---|---|
@@ -17,7 +17,7 @@ Install either skill or both. The decisions are written in Chinese. English inst
 
 ## Listen first
 
-[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.en.png">![The window test. Click to open the MP4 with sound.](docs/assets/listen.en.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
+[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.en.png">![The window test. Click to open the MP4 with sound.](docs/assets/listen.en.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/window-ab.en.mp4)
 
 A runs for five seconds. The surf starts on the picture cut. In B, it starts 18 frames earlier. The latch and the picture stay fixed. Listen with your eyes closed once, then check the cut. The effects are synthetic test signals. Download the MP4 and use a local player if your browser is silent.
 
@@ -26,7 +26,7 @@ A runs for five seconds. The surf starts on the picture cut. In B, it starts 18 
 ## Ask your agent to install
 
 ```text
-Open https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1 and obtain the ZIP and SHA256SUMS.txt.
+Open https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.4.0 and obtain the ZIP and SHA256SUMS.txt.
 Check the SHA-256 and extract to a separate directory. Read docs/install.md and manifest.json.
 Use Python 3.10+ to run python -B scripts/install.py --plan. Confirm the intended skills root.
 Install both video-to-skill and cinematic-sound-design. Stop and report any conflicts.
@@ -58,7 +58,9 @@ The installer uses the standard library. Rendering and measurement require FFmpe
 
 <a href="docs/assets/workflow.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/workflow.en.png">![Capture visible evidence, identify a condition, choose a rule and compare two versions.](docs/assets/workflow.en.png)</picture></a>
 
-The library contains 62 decisions across 32 scenes, retaining the original 16 IDs. [The index](skills/cinematic-sound-design/references/sources.md) links 84 videos by Multiply Sound, Christopher Balladarez and 泡芙教剪辑 to 374 distinct timestamps. Source material comes from visible transcripts or sampled screens. The tests, transfer conditions and expected feelings are editorial judgments.
+The library covers 74 decisions across 37 scenes. [The source index](skills/cinematic-sound-design/references/sources.md) links 408 timestamps in 85 videos and four sections of one production article.
+
+The 12 new decisions in v0.4.0 cover competing title effects and dialogue, motion between beats, breathing under exertion, moving sound sources and changing materials. Try the [new scene queries](docs/guide.en.md#five-new-scenes) or [write separate prompts for a machine starting up](skills/cinematic-sound-design/cases/contrasts.md#单独生成机械声).
 
 <a href="docs/assets/tokens.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/tokens.en.png">![Measured input and output for two runs on the same 63 sources.](docs/assets/tokens.en.png)</picture></a>
 

@@ -1,6 +1,6 @@
 # 窗外的海 · 离线 A/B
 
-[看中文版 MP4](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4) · [English MP4](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.en.mp4)
+[看中文版 MP4](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/window-ab.zh-CN.mp4) · [English MP4](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/window-ab.en.mp4)
 
 <a href="../../docs/assets/listen.zh-CN.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.zh-CN.png">![B 的时间线](../../docs/assets/listen.zh-CN.png)</picture></a>
 

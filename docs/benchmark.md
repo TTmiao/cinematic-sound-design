@@ -6,6 +6,8 @@
 
 ## 核查范围
 
+以下数据来自 v0.3.x。v0.4.0 新增的 Film Editing Pro 视频和 OpenAI 制作文章未参与当时的计量。当前覆盖范围见[证据索引](../skills/cinematic-sound-design/references/sources.md)。
+
 本次目录快照共 424 个条目。两个 YouTube 账号共 330 个视频和短片，其中 295 个打开核对，269 个取得可见字幕行，合计 9,888 行。26 个未取得字幕。抖音账号有 93 条视频与一条图文，在其中 57 条视频抽查画面。未把仅有标题、转写缺失或推广内容直接当作规则。局部电平活动不代表做过完整试听。
 
 | 来源 | 目录 | 用于两次计量的输入 | 最终引用的作品 |
@@ -73,6 +75,8 @@ python -B skills/cinematic-sound-design/scripts/select_rules.py --scene 展厅�
 ```
 
 ## English summary
+
+These measurements cover v0.3.x. They exclude the two sources added in v0.4.0.
 
 <a href="assets/tokens.en.png"><picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/tokens.en.png">![The two extraction passes](assets/tokens.en.png)</picture></a>
 

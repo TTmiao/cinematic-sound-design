@@ -31,6 +31,24 @@ python -B "$skillDir/scripts/cue.py" plan.json --strict-silence
 - 轨道为 vo、dialogue、music、ambience、foley、sfx、tonal、silence。silence 表示所有轨都应静音，不会自动压低其他轨。检验严格模式或混音遇冲突就停止。只撤掉音乐时，直接截短音乐事件。
 - gain_db 为静态增益。balance 从 −1 到 1，负值衰减右声道，正值衰减左声道，0 保持原样。并非环绕声定位。
 
+### 单一声源停顿
+
+R64 的屏息示例用假设帧号。风声贯穿，呼吸在第 48 帧停，第 96 帧恢复。只拆这条拟音，其他拟音可以继续。以下计划可用 `--strict-silence` 检查，不含音频文件。若从同一条长录音恢复，另核对恢复段的源入点。
+
+```json
+{
+  "fps": "24",
+  "duration_frame": 144,
+  "events": [
+    {"track":"ambience","label":"气流","start_frame":0,"end_frame":144},
+    {"track":"foley","label":"吸气","start_frame":24,"end_frame":48,"fade_out_frame":2},
+    {"track":"foley","label":"恢复呼吸","start_frame":96,"end_frame":132,"fade_in_frame":2}
+  ]
+}
+```
+
+R65–R67 的空间变化可先用分段增益、独立环境录音和交叉淡化预听。连续声像自动化、遮挡滤波、双耳定位与反射需另行处理。R69 的稳定循环先在外部备好，事件表只摆放已有片段。
+
 ## 制作预混
 
 仅在已同意制作试听且文件使用权清楚时，给每个相关事件指定 file。优先使用可核对采样长度的 PCM WAV。准备好 FFmpeg 与 ffprobe 后执行。

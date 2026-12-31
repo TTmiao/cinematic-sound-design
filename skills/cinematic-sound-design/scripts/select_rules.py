@@ -16,6 +16,8 @@ LOCK_SAFE = frozenset((
     "P2 P3 P4 R1 R2 R8 R13 R14 R15 R16 R17 R18 R19 R20 R21 R22 R24 R26 "
     "R28 R30 R35 R38 R39 R41 R42 R43 R45 R46 R49 R50 R51 R52 R53 R57"
 ).split())
+# Later cards are optional when restoring the original V03 library.
+EXTRA_LOCK_SAFE = frozenset("R59 R60 R61 R62 R63 R64 R65 R66 R67 R69 R70".split())
 FIELDS = ("title", "when", "do", "relation", "feeling", "principle", "avoid", "check", "range")
 
 
@@ -33,13 +35,22 @@ def catalog():
     if data["version"] != 3 or not isinstance(prefs, list) or not rows:
         raise ValueError("Invalid catalog or preference list")
     for vid, item in src.items():
+        if item["kind"] == "article":
+            alias, sections = item["alias"], item["sections"]
+            if (not re.fullmatch(r"A[0-9]+", alias) or alias in aliases or not item["author"].strip()
+                    or not re.fullmatch(r"https://developers\.openai\.com/blog/[a-z0-9-]+", item["url"])
+                    or not isinstance(sections, dict) or not sections
+                    or not all(re.fullmatch(r"[a-z0-9-]+", k) and v.strip() for k, v in sections.items())):
+                raise ValueError(f"Invalid article {vid}")
+            aliases.add(alias)
+            continue
         dy = item["kind"] == "screen"
         prefix = "https://www.douyin.com/video/" if dy else "https://www.youtube.com/watch?v="
         match = r"[0-9]{19}" if dy else r"[A-Za-z0-9_-]{11}"
         duration, alias = item["seconds"], item["alias"]
         if (item["kind"] not in {"screen", "transcript"} or not re.fullmatch(match, vid)
                 or item["url"] != prefix + vid or alias in aliases or not item["author"].strip()
-                or not re.fullmatch(r"D[0-9]+" if dy else r"[BMS][0-9]+", alias)
+                or not re.fullmatch(r"D[0-9]+" if dy else r"[BMSF][0-9]+", alias)
                 or type(duration) not in (int, float) or not math.isfinite(duration) or duration <= 0):
             raise ValueError(f"Invalid source {vid}")
         aliases.add(alias)
@@ -50,9 +61,13 @@ def catalog():
         if not row["anchors"]:
             raise ValueError("Expected references")
         for vid, times in row["anchors"].items():
-            if (vid not in src or not isinstance(times, list) or not times
-                    or not all(type(n) is int and 0 <= n < src[vid]["seconds"] for n in times)
-                    or times != sorted(set(times))):
+            if vid not in src or not isinstance(times, list) or not times:
+                raise ValueError(f"Bad evidence for {row['key']} at {vid}")
+            if src[vid]["kind"] == "article":
+                valid = all(isinstance(k, str) and k in src[vid]["sections"] for k in times)
+            else:
+                valid = all(type(n) is int and 0 <= n < src[vid]["seconds"] for n in times)
+            if not valid or times != sorted(set(times)):
                 raise ValueError(f"Bad evidence for {row['key']} at {vid}")
             used.add(vid)
 
@@ -91,13 +106,16 @@ def select(rules, scenes, ids, scene, feeling, voice=False, surprise=False, no_t
     if ids and not set(ids) <= rules.keys():
         raise ValueError("Unknown ID. See --list")
     keys = list(dict.fromkeys(ids or scenes.get(scene, list(rules))))
-    if lock_music and not ids and not LOCK_SAFE.intersection(keys):
+    safe = LOCK_SAFE | EXTRA_LOCK_SAFE
+    if lock_music and not ids and not safe.intersection(keys):
         return []
-    if voice and not ids and scene not in {"配音对齐", "人声修复", "配音录制", "配乐初选"}:
+    if voice and not ids and scene not in {"配音对齐", "人声修复", "配音录制", "配乐初选", "图卡压字"}:
         keys = list(dict.fromkeys(["R24", *[k for k in keys if k in {"R12", "P1", "R40", "R25"}], *keys]))
     blocked = (ANTICIPATION if surprise else set()) | (TONAL if no_tonal else set())
+    if surprise or no_tonal:
+        blocked.update({"R62", "R68"})
     if lock_music:
-        blocked.update(rules.keys() - LOCK_SAFE)
+        blocked.update(rules.keys() - safe)
     if ids and blocked.intersection(ids):
         raise ValueError("Explicit IDs contradict constraints: " + ", ".join(sorted(blocked.intersection(ids))))
     return [k for k in keys if k not in blocked and (not feeling or feeling in rules[k]["feeling"])]
@@ -127,6 +145,12 @@ def citations(key, row, data):
     for item in [row, *[v for v in data["corroboration"] if v["key"] == key]]:
         for vid, times in item["anchors"].items():
             s = data["sources"][vid]
+            if s["kind"] == "article":
+                for section in times:
+                    refs.append(dict(alias=s["alias"], author=s["author"], kind="article",
+                                     section=s["sections"][section], link=s["url"] + "#" + section,
+                                     note=item.get("note", "")))
+                continue
             link = s["url"] if s["kind"] == "screen" else s["url"] + f"&t={times[0]}s"
             refs.append(dict(alias=s["alias"], author=s["author"], kind=s["kind"],
                              seconds=times, link=link, note=item.get("note", "")))
@@ -148,7 +172,7 @@ def main():
     rules, theory, scenes, prefs, data = catalog()
     if a.check:
         links = [*rules.values(), *data["corroboration"]]
-        uniq = {(v, t) for r in links for v, ts in r["anchors"].items() for t in ts}
+        uniq = {(v, t) for r in links for v, ts in r["anchors"].items() for t in ts if type(t) is int}
         stats = dict(rules=len(rules), principles=len(theory), scenes=len(scenes),
                      sources=len(data["sources"]), distinct_source_seconds=len(uniq),
                      anchors=sum(len(t) for r in links for t in r["anchors"].values()))
@@ -201,7 +225,7 @@ def main():
                               principles=principles, cards=cards), ensure_ascii=False, separators=(",", ":")))
         return
     if not a.brief:
-        print("来源为字幕或画面。应用条件与检验为归纳，需结合项目试听。")
+        print("材料来自字幕、画面或文章。应用条件与检验为归纳，需结合项目试听。")
     if guards:
         print(" · ".join(guards))
     for pref in preferences:
@@ -219,6 +243,9 @@ def main():
                 if field in card:
                     print(label, card[field])
         for s in card.get("sources", []):
+            if s["kind"] == "article":
+                print(s["alias"], "文章", s["section"], s["link"], s["note"])
+                continue
             print(s["alias"], "画面" if s["kind"] == "screen" else "字幕",
                   s["link"], "定位秒", ",".join(map(str, s["seconds"])), s["note"])
 

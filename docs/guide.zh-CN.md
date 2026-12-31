@@ -25,6 +25,20 @@ python -B skills/cinematic-sound-design/scripts/select_rules.py --ids R13 R57 --
 
 第一条从场景和人声条件选卡。第二条去掉会提前泄露的提示。第三条只看具体做法的证据。文字稿来自可见字幕，抖音来自局部画面观察。定位秒与项目工程帧号是两种坐标。
 
+### 五个新场景
+
+| 画面问题 | 场景参数 | 先比较什么 |
+|---|---|---|
+| 第二张图卡压住专名 | `--scene 图卡压字 --voice` | 只在冲突处依次试原量、压低和撤掉，其他音轨不动 |
+| 两次重拍间动作松散 | `--scene 拍间衔接` | 固定重拍，先判断是否有意留白，再试短声或长声 |
+| 人物冲过障碍仍在奔跑 | `--scene 主观沉浸` | 保持风声，比较脱险后第一口气的力度 |
+| 听者穿过舱门 | `--scene 空间穿越` | 先听声源如何远去，再检查遮挡。只有听者跨水面才切换水下环境 |
+| 水球从悬浮到坠落 | `--scene 物理形变` | 固定接触帧，先试材料变化。配乐可编辑时再比较乐句停顿 |
+
+把参数接到 `python -B skills/cinematic-sound-design/scripts/select_rules.py` 后面。写单独的 AI 音效提示词可用 `--ids R69 R70 --sources`，参考[机械装置示例](../skills/cinematic-sound-design/cases/contrasts.md#单独生成机械声)。命令只检索规则，不提交音频生成。
+
+用 `--sources --json` 查出处时，先读每条来源的 `kind`。视频的 `seconds` 是定位秒数组。文章的 `section` 是章节名，`link` 直接指向该节。
+
 ### 只许改音效，原配乐已经锁定
 
 ```powershell
@@ -53,7 +67,7 @@ python -B skills/cinematic-sound-design/scripts/cue.py examples/voice/plan.json 
 
 ## 3　做一个能听明白的 A/B
 
-[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.zh-CN.png">![窗外的海，B 的海声提前 0.60 秒](assets/listen.zh-CN.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/window-ab.zh-CN.mp4)
+[<picture><source srcset="https://cdn.jsdelivr.net/gh/TTmiao/cinematic-sound-design@658bb1a776062b20c8001f3025bff014fe17b781/docs/assets/listen.zh-CN.png">![窗外的海，B 的海声提前 0.60 秒](assets/listen.zh-CN.png)</picture>](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/window-ab.zh-CN.mp4)
 
 1. 把两个版本放到同一起点。先听效果或对白独奏，再听全混。不要用主输出音量不同的版本比好坏。
 2. 第一遍只听前一句，能不能复述末字。第二遍看动作，判断声音落在准备、接触还是余响。第三遍在小音量或单声道里听是否仍清楚。

@@ -17,17 +17,17 @@
 
 ## 1　取得文件
 
-在登录 GitHub 后打开 [v0.3.1](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.3.1)。下载[安装包](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/cinematic-sound-design-v0.3.1.zip)和[校验清单](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/SHA256SUMS.txt)，放在同一文件夹。安装包是专门打包的 ZIP。GitHub 自带的 Source code 归档校验值不同。
+打开 [v0.4.0](https://github.com/TTmiao/cinematic-sound-design/releases/tag/v0.4.0)。下载[安装包](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/cinematic-sound-design-v0.4.0.zip)和[校验清单](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/SHA256SUMS.txt)，放在同一文件夹。安装包是专门打包的 ZIP。GitHub 自带的 Source code 归档校验值不同。
 
 下面使用 PowerShell。在下载目录执行，解压目标必须是空闲的新路径。代码通过 ZIP 校验才能继续。macOS 或 Linux 可用 `shasum -a 256` 或 `sha256sum` 对照清单，使用文件管理器解压即可。
 
 ```powershell
-$name = 'cinematic-sound-design-v0.3.1.zip'
+$name = 'cinematic-sound-design-v0.4.0.zip'
 $line = @(Get-Content -LiteralPath 'SHA256SUMS.txt' | Where-Object { $_.EndsWith("  $name") })
 if ($line.Count -ne 1 -or (Get-FileHash -LiteralPath $name -Algorithm SHA256).Hash -ne $line[0].Substring(0,64)) { throw '校验失败，停止安装' }
 if (Test-Path -LiteralPath 'sound-kit') { throw '请选择新的解压目录' }
 Expand-Archive -LiteralPath $name -DestinationPath 'sound-kit'
-Set-Location -LiteralPath 'sound-kit/cinematic-sound-design-v0.3.1'
+Set-Location -LiteralPath 'sound-kit/cinematic-sound-design-v0.4.0'
 ```
 
 ## 2　先看计划
@@ -59,7 +59,7 @@ python -B scripts/install.py --verify
 - ADD 是待补齐的文件，OK 表示内容一致。已装同版再跑一次应增加 0 个文件。KEEP_PREFERENCES 表示本地偏好数组已保留。
 - CONFLICT 或 EXTRA 会阻止本次复制，先比较文件。脚本不删除已有内容。设备中断导致缺文件时，重新预演确认情况。
 - 回到宿主，刷新技能列表或重新启动当前会话。先试下面的离线请求。宿主识别不到时检查解压后是否套了两层同名目录。
-- 只核对数据也可进入安装好的 cinematic-sound-design 文件夹，执行 `python -B scripts/select_rules.py --check`。本版应有 62 条决策、7 条原则、32 种场景、84 个来源和 374 个不同定位点。
+- 发布版本见 `manifest.json` 和安装器输出。两个技能沿用 V03 入口标题。在安装好的 cinematic-sound-design 目录执行 `python -B scripts/select_rules.py --check`。v0.4.0 应有 74 条决策、8 条原则、37 种场景、86 个来源和 408 个不同视频定位点。
 
 > 用 $cinematic-sound-design 处理“下一镜地点暂时不能泄露”的转场。按相同画面给出一种首选和一个反例。只作计划。
 
@@ -78,7 +78,7 @@ python -B scripts/install.py --verify
 
 ## 从旧版本升级或迁移本机修改
 
-从 v0.3.0 升级时，新的文件会与旧版不同。预演报告冲突是正常的保护措施。先在空目录验证补丁，再按下列步骤切换。
+从 v0.3.x 升级时，新的文件会与旧版不同。预演报告冲突是正常的保护措施。先在空目录验证新版，再按下列步骤切换。
 
 1. 在安装目录之外备份两个完整技能目录，核对能恢复。尤其保留本地规则、私有案例和 `taste/confirmed.json`。
 2. 向一个全新的独立测试路径执行计划、安装、验证。比较新旧差异，不把旧的 scripts、旧目录索引和新版规则混搭。
@@ -88,7 +88,9 @@ python -B scripts/install.py --verify
 
 ## English
 
-Download the [release ZIP](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/cinematic-sound-design-v0.3.1.zip) and [SHA256SUMS.txt](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.3.1/SHA256SUMS.txt). Verify the SHA-256, extract to a fresh folder outside all skill directories and open the folder containing manifest.json. The GitHub source archive has a different checksum.
+Check the package version in `manifest.json` or the installer output. Both skill headings retain their V03 labels. The v0.4.0 catalog reports 74 decisions, 8 principles, 37 scenes and 86 sources.
+
+Download the [release ZIP](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/cinematic-sound-design-v0.4.0.zip) and [SHA256SUMS.txt](https://github.com/TTmiao/cinematic-sound-design/releases/download/v0.4.0/SHA256SUMS.txt). Verify the SHA-256, extract to a fresh folder outside all skill directories and open the folder containing manifest.json. The GitHub source archive has a different checksum.
 
 ```bash
 python -B scripts/install.py --plan
